@@ -204,16 +204,84 @@ details.ob summary h3{font-family:var(--f-body);font-weight:600;font-size:1.02re
 .ob-body .ans{background:var(--gold-soft)} .ob-body .ans h4{color:var(--gold)}
 .ob-body .weigh{background:var(--sky-soft)} .ob-body .weigh h4{color:var(--sky)}
 
-/* ---------- sermons ---------- */
-.sermons{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.sermon{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;text-decoration:none;color:inherit}
-.sermon:hover{border-color:var(--gold)}
-.sermon .top{display:flex;justify-content:space-between;gap:8px;font-family:var(--f-mono);font-size:.74rem;color:var(--muted)}
-.sermon h3{font-family:var(--f-body);font-size:1rem;font-weight:600;line-height:1.3}
-.sermon p{font-size:.88rem;color:var(--muted)}
-.sermon .len{height:4px;border-radius:9px;background:var(--surface-2);overflow:hidden}
-.sermon .len i{display:block;height:100%;background:var(--gold)}
-
+/* ---------- the series ---------- */
+.series-map{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow-x:auto;margin-bottom:26px}
+.series-map svg{display:block;min-width:820px;width:100%;height:auto}
+.sm-node{cursor:pointer}
+.sm-node:focus{outline:none}
+.sm-node:focus-visible rect{stroke-width:3}
+.player{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:900px){.player{grid-template-columns:minmax(0,1fr)}}
+.rail{display:grid;gap:4px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px)}
+@media (max-width:900px){.rail{position:static;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;gap:6px}}
+.rail button{all:unset;cursor:pointer;display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:baseline;padding:9px 12px;border-radius:10px;color:var(--muted);font-size:.92rem;line-height:1.3}
+.rail button .k{font-family:var(--f-mono);font-size:.72rem;color:var(--gold)}
+.rail button:hover{background:var(--surface-2);color:var(--ink)}
+.rail button[aria-current="true"]{background:var(--ink);color:var(--bg)}
+.rail button[aria-current="true"] .k{color:var(--gold-soft)}
+.rail button:focus-visible{outline:2px solid var(--gold)}
+.rail .mv{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:12px 12px 2px}
+@media (max-width:900px){.rail button{flex:0 0 auto;scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);grid-template-columns:auto auto}.rail .mv{display:none}}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);display:grid;gap:22px;min-width:0}
+.stage.enter{animation:stageIn .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes stageIn{from{opacity:.25;transform:translateY(14px)}}
+.st-head{display:grid;gap:8px}
+.st-head h3{font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.08}
+.st-head .sub{color:var(--muted);font-size:1.05rem;max-width:62ch}
+.from{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.from span{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.from a{font-size:.78rem;text-decoration:none;color:var(--sky);background:var(--sky-soft);padding:3px 9px;border-radius:99px}
+.from a:hover{text-decoration:underline}
+.st-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:26px;align-items:start}
+@media (max-width:980px){.st-body{grid-template-columns:minmax(0,1fr)}}
+.pts{display:grid;gap:12px;margin:0;padding:0;list-style:none;counter-reset:p}
+.pts li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:.97rem}
+.pts li::before{counter-increment:p;content:counter(p);font-family:var(--f-mono);font-size:.75rem;color:var(--gold);border:1px solid var(--gold);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;margin-top:1px}
+.keyverse{font-family:var(--f-display);font-size:1.15rem;line-height:1.5;border-left:3px solid var(--gold);padding-left:14px}
+.keyverse .ref{display:block;margin-top:4px}
+.viz{background:var(--surface-2);border-radius:14px;padding:14px;display:grid;gap:12px;min-width:0}
+.viz svg,.viz canvas{width:100%;height:auto;display:block}
+.viz .ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.viz .cap{font-size:.88rem;color:var(--muted);min-height:2.6em}
+.viz .cap b{color:var(--ink)}
+.vtitle{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.check{border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:.9rem;color:var(--muted)}
+.check b{color:var(--sky);font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:4px}
+.st-nav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.say{font-family:var(--f-display);font-size:1.15rem;transition:letter-spacing .6s,color .6s}
+.say.caps{letter-spacing:.04em;color:var(--gold)}
+.eq{font-family:var(--f-display);font-size:clamp(1.4rem,3.2vw,2rem);text-align:center;min-height:2.6em;display:grid;place-items:center;color:var(--gold)}
+.eq span{animation:eqIn .6s both}
+@keyframes eqIn{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.flipbox{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center}
+.flipbox div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 8px;font-weight:700;font-size:.9rem}
+.flipbox .arr{font-size:1.6rem;color:var(--gold);transition:transform .6s;border:0;background:none;padding:0}
+.flipbox.rev .arr{transform:rotate(180deg)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.84rem;animation:tileIn .5s both}
+.tile b{display:block;color:var(--gold);font-size:.7rem;font-family:var(--f-mono);letter-spacing:.08em}
+@keyframes tileIn{from{opacity:0;transform:scale(.9)}}
+.idflip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.idflip button{font:inherit;text-align:left;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--curse-soft);color:var(--ink);cursor:pointer;min-height:96px;transition:background .4s,transform .4s;display:grid;gap:4px;align-content:start}
+.idflip button small{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.1em;color:var(--curse);text-transform:uppercase}
+.idflip button.on{background:var(--gold-soft);transform:rotateX(360deg)}
+.idflip button.on small{color:var(--gold)}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.steps span{background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 11px;font-size:.82rem;transition:background .4s,color .4s,border-color .4s}
+.steps span.lit{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.steps i{color:var(--muted);font-style:normal}
+.dialog{display:grid;gap:6px;font-size:.88rem}
+.dialog p{padding:8px 12px;border-radius:12px;max-width:85%}
+.dialog p:nth-child(odd){background:var(--surface);justify-self:start}
+.dialog p:nth-child(even){background:var(--gold-soft);justify-self:end}
+.readout{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:1.05rem;display:flex;flex-wrap:wrap;gap:14px}
+.readout b{color:var(--gold);font-size:1.25rem}
+.viz input[type=range]{width:100%;accent-color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:600 .8rem var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:.4rem .7rem;border-radius:99px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--curse);color:#fff;border-color:var(--curse)}
+.meter{height:8px;border-radius:9px;background:var(--surface);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--oil);transition:width .5s}
 /* ---------- practice ---------- */
 .practice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
 @media (max-width:860px){.practice{grid-template-columns:minmax(0,1fr)}}
@@ -243,7 +311,7 @@ footer ul{margin:8px 0 0;padding-left:18px}
     <p class="thesis">One empowerment spoken over Adam, lost in the Fall, re-spoken to Abraham, bought back at the Cross and received by faith. Follow the line through Scripture, see how the sources argue it, and test it against the strongest objections.</p>
     <p class="verse-plate">“Look now toward heaven, and tell the stars, if thou be able to number them… So shall thy seed be.”<span class="ref">Genesis 15:5 · the stars above are drawn as that lineage</span></p>
     <div class="stats" role="list">
-      <div role="listitem"><b>22</b><small>sermons transcribed from “The Blessing” playlist</small></div>
+      <div role="listitem"><b>13</b><small>lessons built from 22 transcribed messages</small></div>
       <div role="listitem"><b>6</b><small>books read cover to cover (7 PDFs; one is a retitled reprint)</small></div>
       <div role="listitem"><b>237k</b><small>words analyzed for citations &amp; themes</small></div>
       <div role="listitem"><b>Mark 11:23</b><small>the single most-cited verse across the books</small></div>
@@ -253,7 +321,7 @@ footer ul{margin:8px 0 0;padding-left:18px}
 
 <nav class="toc" aria-label="Chapters">
   <div class="wrap">
-    <a href="#story">Story</a><a href="#exchange">Exchange</a><a href="#health">Divine Health</a><a href="#prosperity">Prosperity Map</a><a href="#receive">How to Receive</a><a href="#data">The Data</a><a href="#objections">Objections</a><a href="#sermons">Sermons</a><a href="#practice">Practice</a>
+    <a href="#story">Story</a><a href="#exchange">Exchange</a><a href="#series">The Series</a><a href="#health">Divine Health</a><a href="#prosperity">Prosperity Map</a><a href="#receive">How to Receive</a><a href="#data">The Data</a><a href="#objections">Objections</a><a href="#practice">Practice</a>
     <button class="btn theme" id="themeBtn" type="button" aria-label="Switch colour theme">◐ Theme</button>
   </div>
 </nav>
@@ -295,11 +363,27 @@ footer ul{margin:8px 0 0;padding-left:18px}
   </div>
 </section>
 
+<!-- ================= THE SERIES ================= -->
+<section class="chapter" id="series">
+  <div class="wrap">
+    <div class="chap-head">
+      <div class="eyebrow">Chapter 3 · 22 messages, retold as 13 lessons</div>
+      <h2>The Series: what the playlist actually teaches</h2>
+      <p class="lede">The 22 transcribed messages circle the same handful of ideas, so they are regrouped here by idea rather than by broadcast date. Each lesson draws on the messages listed under its title, and each has its own moving diagram. Pick a lesson on the map or in the list.</p>
+    </div>
+    <div class="series-map" aria-label="Series map: four movements, thirteen lessons"><svg id="seriesMap" viewBox="0 0 1000 300"></svg></div>
+    <div class="player">
+      <nav class="rail" id="rail" aria-label="Lessons"></nav>
+      <article class="stage" id="stage" aria-live="polite"></article>
+    </div>
+  </div>
+</section>
+
 <!-- ================= HEALTH ================= -->
 <section class="chapter" id="health">
   <div class="wrap">
     <div class="chap-head">
-      <div class="eyebrow">Chapter 3 · Gloria Copeland, God's Prescription for Divine Health</div>
+      <div class="eyebrow">Chapter 4 · Gloria Copeland, God's Prescription for Divine Health</div>
       <h2>Proverbs 4:20–22, written up as a prescription</h2>
       <p class="lede">Gloria Copeland's book reads Proverbs 4 as a doctor's order: the Hebrew word translated “health” in verse 22 (<i>marpē'</i>) also means <i>medicine</i>. The Word is the medicine and the four verbs are the directions for taking it. Tick a direction as you do it today.</p>
     </div>
@@ -332,7 +416,7 @@ footer ul{margin:8px 0 0;padding-left:18px}
 <section class="chapter" id="prosperity">
   <div class="wrap">
     <div class="chap-head">
-      <div class="eyebrow">Chapter 4 · Laws of Prosperity · God's Will Is Prosperity · Blessed to Be a Blessing · 40 Days</div>
+      <div class="eyebrow">Chapter 5 · Laws of Prosperity · God's Will Is Prosperity · Blessed to Be a Blessing · 40 Days</div>
       <h2>A mind map of biblical prosperity, as the books teach it</h2>
       <p class="lede">Four books from 1974 to 2011 give the same structure: God is the source, the covenant is the purpose, spiritual laws are the mechanism, and giving is the point. Select a branch.</p>
     </div>
@@ -347,7 +431,7 @@ footer ul{margin:8px 0 0;padding-left:18px}
 <section class="chapter" id="receive">
   <div class="wrap">
     <div class="chap-head">
-      <div class="eyebrow">Chapter 5 · Faith and patience receive the promise (Heb 6:12)</div>
+      <div class="eyebrow">Chapter 6 · Faith and patience receive the promise (Heb 6:12)</div>
       <h2>How the teaching says you receive</h2>
       <p class="lede">The sermons and books describe the same loop for healing and for provision. Trace it, including the branch most people skip: what to do while the symptom or the lack is still there.</p>
     </div>
@@ -360,7 +444,7 @@ footer ul{margin:8px 0 0;padding-left:18px}
 <section class="chapter" id="data">
   <div class="wrap">
     <div class="chap-head">
-      <div class="eyebrow">Chapter 6 · What 237,000 words actually emphasize</div>
+      <div class="eyebrow">Chapter 7 · What 237,000 words actually emphasize</div>
       <h2>The sources, counted</h2>
       <p class="lede">Every PDF in the repository and every sermon transcript was scanned. Verse counts match written references such as “Mark 11:23”. <i>Managing God's Mutual Funds</i> is the same book as <i>Blessed to Be a Blessing</i> under an earlier title, so it is left out of the totals.</p>
     </div>
@@ -377,7 +461,7 @@ footer ul{margin:8px 0 0;padding-left:18px}
 <section class="chapter" id="objections">
   <div class="wrap">
     <div class="chap-head">
-      <div class="eyebrow">Chapter 7 · Arguments, strawmen and answers</div>
+      <div class="eyebrow">Chapter 8 · Arguments, strawmen and answers</div>
       <h2>Twenty-five objections, answered and weighed</h2>
       <p class="lede">Each card separates three things: the caricature that should be dropped, the answer the teaching itself gives with its texts, and the counter-texts a careful reader should weigh. A defense that skips the third column won't persuade anyone who has read the other side.</p>
     </div>
@@ -387,18 +471,6 @@ footer ul{margin:8px 0 0;padding-left:18px}
       <span class="ob-count" id="obCount"></span>
     </div>
     <div class="ob-list" id="obList"></div>
-  </div>
-</section>
-
-<!-- ================= SERMONS ================= -->
-<section class="chapter" id="sermons">
-  <div class="wrap">
-    <div class="chap-head">
-      <div class="eyebrow">Chapter 8 · Playlist “The Blessing, Kenneth Copeland” · 23 videos</div>
-      <h2>The sermon library</h2>
-      <p class="lede">Full transcripts of 22 messages are in the repository's <code>transcripts/</code> folder. The bar under each card is the transcript length. Cards open the video on YouTube.</p>
-    </div>
-    <div class="sermons" id="sermonGrid"></div>
   </div>
 </section>
 
@@ -722,6 +794,7 @@ function drawCharts(){
   const w = Object.entries(STATS.words).filter(([k]) => !k.startsWith('Managing')).sort((a,b)=>b[1]-a[1]).map(([k,v]) => [k.replace(/ \(\d{4}\)/,''), v]);
   hbars('#cWords', w, '--oil');
   drawExchange(); drawMind(); drawFlow();
+  if (typeof openLesson === 'function' && document.getElementById('stage') && document.getElementById('stage').innerHTML) openLesson(curLesson, false);
 }
 
 /* ---------- objections ---------- */
@@ -775,36 +848,436 @@ const OB = [
   render();
 })();
 
-/* ---------- sermons ---------- */
-const SER = [
- ['Mt2qkfRhGLA','2016 Southwest Believers’ Convention: THE BLESSING Power in You','1:01:51',0,'No caption track; not transcribed.'],
- ['4DUds-CvW7Y','The Blessing of the Lord','28:31',3247,'Genesis 1 and Genesis 39: the blessing that began with Adam and rested on Joseph.'],
- ['Twd6KxVIbkU','How THE BLESSING of God Comes on You','23:27',2968,'Deut 28 and 30:19: “I place before you life and death, blessing and cursing: now choose life.”'],
- ['lsP0kk1hunk','THE BLESSING Will Make You Rich','23:27',2262,'Proverbs 10 and Psalm 73: “The janitor’s salary becomes the seed bin to the blessing of the Lord.”'],
- ['00SYBCnO7po','Expect THE BLESSING to Come Upon You','23:10',2283,'Genesis 12: “All these blessings are part of THE BLESSING. All of these shall come on you.”'],
- ['EqBDi0_zNKw','Anointed To Live In THE BLESSING','23:37',2340,'Psalm 127:2: “THE BLESSING of the Lord is like a huge bubble and we’re walking around in it.”'],
- ['QsfC4l7crgA','THE BLESSING Makes You Rich','23:04',2465,'Joseph in Genesis 37–39: “People should be able to see THE BLESSING of the Lord on you.”'],
- ['knl9ZfxuBXw','Speak THE BLESSING to See THE BLESSING','24:02',2926,'Philippians 4:19: “When I found out THE BLESSING is more than enough, I don’t have to go in debt.”'],
- ['4rGf9M55Yfs','THE BLESSING Gives You Authority Over the Curse','20:31',1983,'Galatians 3 and James 4:7: the threefold curse and a healing testimony.'],
- ['VASi5LQIrgI','THE BLESSING Overtakes the Curse','23:35',2055,'Deuteronomy 28: “There is the curse, there is the blessing, and there is the promise.”'],
- ['YKY4ybmk-kU','Put THE BLESSING to Work','23:57',2665,'Proverbs 10:22 and 1 Peter 5:6: creation waits for sons of God who carry the blessing.'],
- ['gzgdf8eSskI','THE BLESSING Will Anoint You','24:04',2588,'1 Corinthians 12: the blessing, the Spirit and the anointing are one, seen in the gifts.'],
- ['mAML3x1uTYE','THE BLESSING of God Works When You Rest','23:12',2798,'Had Adam obeyed, the blessing “would have continued to produce the garden until the entire planet” was Eden.'],
- ['IZ94h-jdhP0','THE BLESSING Is Blood-Backed','22:43',2183,'Genesis 12: redeemed from spiritual death, sickness and poverty by the blood.'],
- ['mxvF29imbrA','THE BLESSING Is the Gospel','23:07',2584,'Luke 24: Joseph “fed other nations and made Pharaoh the richest man alive.”'],
- ['_s2BTa2jsoM','THE BLESSING Is the Victory','23:50',2220,'Genesis 1:26: “It was the blessing of Abraham that came on Saul and turned him into Paul.”'],
- ['5utMYX2DJ-k','THE BLESSING Will Open Opportunities for You','23:07',2532,'Psalm 127 and Proverbs 10:22: the anointing opens doors.'],
- ['QRRqhCSFXT8','There Is No Toil Involved With THE BLESSING','22:53',2680,'Luke 5: Peter toiled all night; “the blessing of the Lord was standing in that boat.”'],
- ['NCnYeW59_Vs','Jesus Paid for THE BLESSING','23:26',2641,'Deut 21:23 and Ephesians 1: the tree, the curse, and Job’s fear.'],
- ['_bchK2pnvzI','Whatever You Put Your Hand to Is Blessed','24:36',2596,'Your name is in the book of destinies; every calling is blessed.'],
- ['iZgcNDYo2W0','Take a Victory Stand to Receive the Promise','22:37',2211,'Ephesians 6: standing on God’s oath for a child’s healing.'],
- ['vy2AUsvMS3g','Faith and Patience Receive the Promise','23:24',2474,'Genesis 22 and Hebrews 6:14: “Surely blessing I will bless thee.”'],
- ['Rg1Q0B8YJzg','Whatever You Put Your Hand to Is Blessed (re-upload)','24:36',2596,'Same message as #20, uploaded twice to the playlist.'],
+/* ---------- THE SERIES: 13 lessons built from the transcripts ---------- */
+const VID = {
+  '02':['4DUds-CvW7Y','The Blessing of the Lord'], '03':['Twd6KxVIbkU','How THE BLESSING Comes on You'], '04':['lsP0kk1hunk','Will Make You Rich'],
+  '05':['00SYBCnO7po','Expect THE BLESSING'], '06':['EqBDi0_zNKw','Anointed to Live in It'], '07':['QsfC4l7crgA','Makes You Rich'],
+  '08':['knl9ZfxuBXw','Speak It to See It'], '09':['4rGf9M55Yfs','Authority Over the Curse'], '10':['VASi5LQIrgI','Overtakes the Curse'],
+  '11':['YKY4ybmk-kU','Put It to Work'], '12':['gzgdf8eSskI','Will Anoint You'], '13':['mAML3x1uTYE','Works When You Rest'],
+  '14':['IZ94h-jdhP0','Blood-Backed'], '15':['mxvF29imbrA','Is the Gospel'], '16':['_s2BTa2jsoM','Is the Victory'],
+  '17':['5utMYX2DJ-k','Opens Opportunities'], '18':['QRRqhCSFXT8','No Toil'], '19':['NCnYeW59_Vs','Jesus Paid for It'],
+  '20':['_bchK2pnvzI','Whatever You Put Your Hand To'], '21':['iZgcNDYo2W0','Take a Victory Stand'], '22':['vy2AUsvMS3g','Faith and Patience'],
+};
+const MOVES = [['I','Where it began',[0,1,2]],['II','The inner man',[3,4,8]],['III','The blessing at work',[5,6,7,9,10]],['IV','Why it cannot fail',[11,12]]];
+const LESSONS = [
+ { t:'Light, Be', s:'The first sound a human ear ever heard was THE BLESSING.', from:['04','06','16','10','02'], viz:'words',
+   v:['“And God blessed them, and God said unto them, Be fruitful, and multiply, and replenish the earth, and subdue it: and have dominion.”','Genesis 1:28'],
+   p:['God’s method never changes. Copeland reads Genesis 1:3 as a command: not “let there be light” but “Light, be,” and light was. Creation runs on spoken words.',
+      'In a vision he describes God holding Adam’s grey, lifeless body by the shoulders and speaking into his face, “Man, be in our image.” Adam became “a living, speaking spirit, like God.”',
+      'Adam had heard nothing yet. So the first words a human ear ever heard were the blessing: be fruitful, multiply, replenish, subdue, have dominion. That makes it God’s will “for all humanity for all time.”',
+      'Its job was to turn the whole earth into Eden. “Anytime it’s released, it begins to produce the Garden of Eden.”',
+      'To renew his mind, the Lord told him to write every form of the word in capitals: not a blessing, THE BLESSING. Try it below.'],
+   check:'“A living, speaking spirit” comes from the Aramaic Targum Onkelos on Genesis 2:7 (<i>ruach memallela</i>, a speaking spirit), which is a genuine ancient reading. Hebrew <i>yehi ’or</i> is a jussive, “let light be,” so “Light, be” is a fair rendering.'},
+ { t:'One Blessing, Never Two', s:'Adam, Noah, Shem, Abraham, Joseph, Paul: the same blessing passed hand to hand.', from:['16','05','14','12','06'], viz:'relay',
+   v:['“Know ye therefore that they which are of faith, the same are the children of Abraham… So then they which be of faith are blessed with faithful Abraham.”','Galatians 3:7, 9'],
+   p:['“There’s not two blessings. There’s not three. There’s one.” Genesis 9:1 repeats Genesis 1:28 almost word for word over Noah.',
+      'Noah’s sons split. Ham and Japheth “did the same thing with that blessing that Adam did” and walked away. Shem stayed with it.',
+      'Jewish tradition identifies Shem with Melchizedek, the king-priest who met Abram with bread and wine, covenant elements, and blessed him (Gen 14:18–19).',
+      'With 318 men Abram routed four armies by night (Gen 14:14–15). “Who trained his troops? The blessing taught him.”',
+      'From there it runs through Isaac, Jacob and Joseph, and “it was the blessing of Abraham that came on Saul and turned him into Paul.” Watch the gold light travel the line.'],
+   check:'The Shem–Melchizedek identification is a real rabbinic tradition (Babylonian Talmud, Nedarim 32b; the Targums). The sermon reads “possessor of heaven and earth” in Gen 14:19 as describing Abram; most translations apply it to God, and in 14:22 Abram himself calls the LORD “possessor of heaven and earth.” Romans 4:13 does call Abraham “heir of the world.”'},
+ { t:'Two Mountains', s:'God already made His choice. The blessing and the curse are not two weather systems; they are two directions.', from:['03','10','13'], viz:'mountains',
+   v:['“I have set before you life and death, blessing and cursing: therefore choose life, that both thou and thy seed may live.”','Deuteronomy 30:19'],
+   p:['Israel stood between Mount Gerizim and Mount Ebal with the blessing and the curse proclaimed from each (Deut 11:29; 27:12–13): “skywriting before you had airplanes.”',
+      'Deuteronomy 28:2 and 28:15 are built the same way: “It shall come to pass, if…” Blessing and curse both “come on thee, and overtake thee.” This is spiritual law, not mood.',
+      '“Son, I have already made My choice. I have chosen you.” God is not threatening; He is pointing at the right mountain.',
+      'In the Mr. Petty illustration, the power of God walks one direction. Turn against it and what was clearing your way now runs over you. “The blessing doesn’t go away and the curse comes from somewhere else.”',
+      'Who smites? In Exodus 12:23 the LORD “will not suffer the destroyer to come in.” Judgment is a function of seedtime and harvest, and Malachi 3:11 promises to rebuke the devourer.'],
+   check:'The sermon ties “length of days” to Genesis 6:3 (“his days shall be an hundred and twenty years”), which many commentators read as a countdown to the Flood rather than a lifespan promise. Both readings are old; the 120-year reading also appears in Jewish tradition.'},
+ { t:'The Fountain Inside', s:'You are a spirit, you have a soul, you live in a body. Fear can be managed, or it can be cast out.', from:['09'], viz:'fountain',
+   v:['“Keep thy heart with all diligence; for out of it are the issues of life.”','Proverbs 4:23'],
+   p:['The proper order is “spirit and soul and body” (1 Thess 5:23). Step out of the body and it falls to the floor, because its life force comes from the spirit.',
+      'Before the new birth the fountain inside produces fear. A pilot who was afraid of flying, or a champion bull rider, can manage fear for decades without ever being rid of it.',
+      '“Perfected love casts it out. It doesn’t manage it.” (1 John 4:18). Fear in a born-again believer comes from outside, fed in by talking it until it is practised.',
+      'When doctors said 11-year-old Lindsey would not live until daylight, her mother Kellie felt “so dark… so heavy,” then said with fire in her eyes, “I refuse to fear.” “It flew away like a scared bird.” Lindsey was healed before daylight.',
+      'Saying it was James 4:7 in action: submit to God, resist the devil, and he flees. Switch the three states below.'],
+   check:'This lesson rests on one family testimony; the app’s objections chapter covers how to weigh testimony. The spirit-soul-body order is taken directly from 1 Thessalonians 5:23.'},
+ { t:'The Blessing Has a Name', s:'It is not an it. It is He: the glory, the Spirit, the anointing, the Lord Himself.', from:['04','07','11','12','17'], viz:'person',
+   v:['“Blessed be the God and Father of our Lord Jesus Christ, who hath blessed us with all spiritual blessings in heavenly places in Christ.”','Ephesians 1:3'],
+   p:['“The blessing of the Lord is the glory of the Lord is the Spirit of the Lord is the Lord Himself. He is the blessing. It’s not an it. It’s He.”',
+      'God introduced Himself to Abraham as El Shaddai (Gen 17:1), which the sermon explains as “the God that’s more than enough,” pictured as a nursing mother who is everything to her child.',
+      'Jesus did His works “as a blessed, anointed man”: “the Father that dwelleth in me, he doeth the works.” In Nazareth unbelief limited Him to a few minor healings (Mark 6:5).',
+      '“I am not blessed because I’m healed. I’m healed because I’m BLESSED.” Cause and effect run from the blessing to the results, never the other way. Flip the arrow below.',
+      '“It is on us,” not only in us: “The Spirit of the LORD is upon me” (Luke 4:18). Copeland’s picture is a huge bubble we walk around in all the time.'],
+   check:'El Shaddai is usually translated “God Almighty.” The link to <i>shad</i> (breast) is an old suggestion, which is where the nursing image comes from; the etymology is debated among scholars.'},
+ { t:'Joseph’s Road: Pit to Palace', s:'Seven stops where things “just happened,” and one man who kept being blessed in each of them.', from:['02','07','11','12','15','17'], viz:'road',
+   v:['“And his master saw that the LORD was with him, and that the LORD made all that he did to prosper in his hand.”','Genesis 39:3'],
+   p:['Joseph was born into “the most important family on the planet, and they were dysfunctional.” It needed a prophet who could hear God and walk in the blessing.',
+      'Lost near Shechem, “a certain man found him” who had overheard where the brothers went. “If you think that’s coincidence, there’s something wrong with your thinker.”',
+      'A dry pit, then a caravan “just happened” to pass, heading exactly to Egypt. The blessing worked on Reuben and Judah too, so the brothers never had murder on their consciences.',
+      'Potiphar “saw it.” A pampered teenager who had never worked ran a general’s estate. How? “The blessing taught him”: the mind of the anointing, words of wisdom and knowledge.',
+      'Even prison became “a blessed prison.” He waited three more years after the butler forgot him “with a smile on his face.” Then in one day: prisoner to prime minister, feeding nations and making Pharaoh “the richest man alive.”'],
+   check:'Genesis 37:2 gives Joseph’s age as seventeen; Genesis 41:46 says he was thirty before Pharaoh. The sermon’s point about favour matches the text: “The LORD was with Joseph, and shewed him mercy, and gave him favour” (39:21).'},
+ { t:'Work Without Toil', s:'Work hard, but never for a living. Work on assignment, for seed, to give.', from:['04','06','11','15','17','18','13'], viz:'toil',
+   v:['“It is vain for you to rise up early, to sit up late, to eat the bread of sorrows: for so he giveth his beloved sleep.”','Psalm 127:2'],
+   p:['You did not earn salvation, the baptism of the Holy Spirit or healing; you received them by grace through faith. “What makes you think you had to earn your money?”',
+      '“You don’t work, you don’t eat” is still Bible. The point is the purpose: Ephesians 4:28 says labour “that he may have to give to him that needeth,” not to make a living.',
+      'Peter “toiled all night” (Luke 5:5) while the blessing stood in his boat smiling. He threw a rotten net, which is why it broke and why he said “I am a sinful man.”',
+      'When Jesus “blessed” five loaves and two fish (Mark 6:41), the word carried Genesis 1:28: multiply, replenish. Twelve baskets came back. Press the button below.',
+      'Hebrews 4: God rested because He was finished, and the last thing He did was bless Adam. “You work, He rests. You rest, He works.” Psalm 127 is the song Copeland goes to sleep on.'],
+   check:'The “rotten net” is Copeland’s account of something the Lord told him, not a detail in Luke 5. The Hebrew of Proverbs 10:22 and Psalm 127:2 does use toil words (<i>‘etseb</i>, <i>‘atsabim</i>), so the contrast with Genesis 3:17 is grounded in the text.'},
+ { t:'Overtaken: The Power of the Double', s:'Deuteronomy 28:2 says the blessing will chase you down. It did, in a driveway.', from:['05','13','08'], viz:'double',
+   v:['“And all these blessings shall come on thee, and overtake thee, if thou shalt hearken unto the voice of the LORD thy God.”','Deuteronomy 28:2'],
+   p:['The Copelands came home to a yellow Mercedes convertible blocking the garage, a gift from a partner. “I didn’t use a nickel’s worth of faith for that car.” The Lord: “Boy, you just got overtook.”',
+      'The condition is to “hearken diligently,” the same word picture as Psalm 112’s man who “delighteth greatly in his commandments.” “That don’t ever happen to me” reveals you are not hearkening.',
+      'Persecution comes in the same verse as the hundredfold (Mark 10:30). “When people persecute you, they qualify you.”',
+      '“Nobody really understands the power of the double.” A penny doubled every day for 30 days is the sermon’s example. Run the chart: Day 30 alone is $5.37 million, and the 30 days together total $10.74 million, close to the sermon’s “10 million.”',
+      'Deuteronomy 28:3–8 lists where it overtakes you: city, field, family, harvest, livestock, equipment (“kine” today is a $300,000 John Deere), storehouse, coming in and going out.'],
+   check:'The doubling arithmetic illustrates compounding, and the chart shows exact values. The car is a testimony; Deuteronomy 28 is a covenant with Israel, and how far it carries over is debated (see Objections 21).'},
+ { t:'Say Who You Are', s:'You don’t wait until you feel blessed to say it. You say it, and then you see it.', from:['08','22','09'], viz:'identity',
+   v:['“We having the same spirit of faith, according as it is written, I believed, and therefore have I spoken.”','2 Corinthians 4:13'],
+   p:['A quality decision is “a Word-of-God-based decision about which there is no more argument, and from which there is no retreat.” Announcing a fast and then eating nine big meals is not one.',
+      '“You can’t wait till you’re blessed physically or financially and then say it. You’re gonna stay in the ditch.” Faith “calleth those things which be not as though they were” (Rom 4:17).',
+      'Identity first: “I am not the sick trying to be healed. I’m the healed. The devil is trying to steal my health.” Tap each card below to turn it.',
+      'Get a faith partner. When Keith or Phyllis Moore said “I don’t think this will ever heal,” the other answered “If you say so,” which changed their words fast.',
+      'Before he had heard of faith teaching, Copeland sat in a car with flu, held up his Bible at 1 Peter 2:24 and said, “I choose to believe this.” By the next morning every symptom was gone.'],
+   check:'Romans 4:17 describes God “who calleth those things which be not as though they were”; the sermon applies it to believers speaking in line with God. James 4:13–15 is the counter-text on speech that leaves God out.'},
+ { t:'Wells in a Famine', s:'Isaac sowed in a famine and reaped a hundredfold the same year. They kept stealing his wells. He kept digging.', from:['18','20','19'], viz:'wells',
+   v:['“Then Isaac sowed in that land, and received in the same year an hundredfold: and the LORD blessed him.”','Genesis 26:12'],
+   p:['God told Isaac not to run to Egypt like his father had, but to stay in the famine: “I will be with thee, and will bless thee” (26:2–3).',
+      'Isaac became “very great,” and his household outgrew the palace, so Abimelech sent him away: “thou art much mightier than we.”',
+      'The Philistines stopped Abraham’s wells, “how dumb can you get in a desert?”, and fought over new ones: Esek (contention), Sitnah (hatred), then Rehoboth (room), then Beersheba (the oath). Watch the wells fill.',
+      'The sermon cites Jewish commentary that once Isaac left, the fruit trees dried up again. The famine had been displaced, not ended. They came back asking for a covenant: “We saw certainly that the LORD was with thee.”',
+      'Job had the same blessing as “a hedge about him” (Job 1:10). Fear (“the thing which I greatly feared is come upon me,” 3:25) opened the gap. His trial was under a year, and he came out with double.'],
+   check:'Job’s bad year: Jewish tradition puts it at twelve months (Mishnah Eduyot 2:10); the sermon says about nine. Job 1–2 shows Satan as the one who strikes, while Job also credits God (1:21), and the book never resolves the tension for him.'},
+ { t:'On Assignment', s:'Every name was in the book of destinies before birth. Nobody is uncalled, and no job is too small for the blessing.', from:['15','20','17'], viz:'assign',
+   v:['“The LORD shall command the blessing upon thee in thy storehouses, and in all that thou settest thine hand unto.”','Deuteronomy 28:8'],
+   p:['“Don’t ever say you’re not called.” Graces show early: Copeland sang and chased aeroplanes as a boy, and was later called to do both.',
+      'Oral Roberts, in the car: “Find out the will of God. Then get your job done at any cost.” Don’t confer with flesh and blood (Gal 1:16), who will tell you every reason it won’t work.',
+      '“A job is a problem solver.” If God sends you to a minimum-wage counter, go: the blessed one becomes the best burger flipper there and ends up owning the store.',
+      'Bud Eigelhart worked at an airport for nothing for three years until the mechanics demanded he be paid. He became KCM’s best mechanic, once caught a fault that could have crashed a plane, and ended up supervising 250 maintenance staff at American Airlines.',
+      'Sent to Timbuktu or a run-down neighbourhood? “You’re going to take the blessing of the Lord and improve the place where you go.” Retirement isn’t the goal; you just “change employers.”'],
+   check:'“Book of destinies” draws on Psalm 139:16 (“in thy book all my members were written”) and Ephesians 2:10. The story of Bud is told from the pulpit and is not independently documented here.'},
+ { t:'Sworn by Himself', s:'Every promise is a blood-sworn oath. God swore to Abraham over a ram, and swore the new covenant to Jesus.', from:['21','22','14','19'], viz:'oath',
+   v:['“For when God made promise to Abraham, because he could swear by no greater, he sware by himself, saying, Surely blessing I will bless thee.”','Hebrews 6:13–14'],
+   p:['Covenant began in Eden: God killed an animal to clothe Adam, who had been “clothed with the glory” until the light went out. Blood is God’s way of getting back what was stolen.',
+      'On Moriah, Abraham told his servants “we will come again” (Gen 22:5). Hebrews 11:19 says he expected Isaac back from the dead. Over the ram God swore by Himself.',
+      'Two immutable things, the promise and the oath (Heb 6:18), give “strong consolation.” Hope is “an anchor of the soul… which entereth into that within the veil” (6:19), standing in the holiest place there is.',
+      'Jesus entered “by his own blood… having obtained eternal redemption” (Heb 9:12). God wrote a last will (Heb 9:16–17); the Testator died, the heirs inherited, and then He rose “to probate His own will.” Step through it below.',
+      'So take a victory stand (Eph 6:13). Patience is not putting up with what God puts on you; it is spiritual endurance. “All the symptoms may still be there but you get to where you just flat don’t care. And you look up and the symptoms are gone.”'],
+   check:'The probate image is the sermon’s; Hebrews 9:16–17 does use testament language (<i>diathēkē</i> means both covenant and will). Hebrews 6:15 adds that Abraham obtained the promise “after he had patiently endured,” which took about 25 years.'},
+ { t:'Faith Works by Love', s:'Small, unrepented offences clog the pipe that God’s power flows through.', from:['19','13','03'], viz:'pipe',
+   v:['“For in Jesus Christ neither circumcision availeth any thing, nor uncircumcision; but faith which worketh by love.”','Galatians 5:6'],
+   p:['1 Corinthians 13 follows the nine gifts of chapter 12 on purpose: tongues, prophecy and mountain-moving faith (Mark 11:23) without agape “profiteth me nothing.” “My seed is dead.”',
+      'In Stroud, Oklahoma, Copeland saw a pipe in the Spirit with only a trickle at its end. “Those are the unrepented offences built up over years. That’s My glory, and you’re not walking in love.”',
+      'The example the Lord reminded him of: a sack of cantaloupes from a roadside stand, two good on top and the rest bad. He wanted to go back and “spank” the seller and never repented of it.',
+      'Deuteronomy 28’s “hearken to the commandments” reads, for a believer, as the commandment of love. “Be quick to repent. Don’t let it get ten seconds.”',
+      'Walking in love is not being a doormat: David was tender and the mightiest of warriors. Add offences to the pipe below and watch the flow; then repent.'],
+   check:'The pipe is a vision Copeland describes, used as an illustration. The principle it illustrates is plain in Scripture: Mark 11:25 joins mountain-moving faith directly to forgiving.'},
 ];
-(() => { const max = Math.max(...SER.map(s=>s[3])); const g = $('#sermonGrid');
-  SER.forEach(([id,t,dur,w,sum],i) => g.append(el('a',{class:'sermon',href:`https://www.youtube.com/watch?v=${id}`,target:'_blank',rel:'noopener'},
-    `<div class="top"><span>#${String(i+1).padStart(2,'0')}</span><span>${dur}</span></div><h3>${t}</h3><p>${sum}</p><div><div class="len" title="${w ? w.toLocaleString()+' words' : 'no transcript'}"><i style="width:${w/max*100}%"></i></div><span class="ob-count">${w ? w.toLocaleString()+' words' : 'no transcript'}</span></div>`)));
-})();
+
+/* -- tiny helpers shared by the visuals -- */
+const col = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const mk = (tag, a, txt) => svgEl(tag, a, txt);
+function anim(fn){ let id, run = true, t0 = performance.now(); const f = now => { if (!run) return; fn(Math.max(0, (now - t0)/1000)); id = requestAnimationFrame(f); }; id = requestAnimationFrame(f); return () => { run = false; cancelAnimationFrame(id); }; }
+
+const VIZ = {
+ words(box){
+  box.innerHTML = `<div class="vtitle">Genesis 1:28 · the first words</div><svg viewBox="0 0 420 300" role="img" aria-label="Rings of sound spread from Adam as the five commands of the blessing appear"></svg>
+   <div class="ctrl"><button class="btn" type="button" data-a="again">Speak it again</button></div>
+   <div class="say" id="say">The blessing of the Lord, it maketh rich.</div><div class="ctrl"><button class="btn" type="button" data-a="caps" aria-pressed="false">Write it the way the series does</button></div>`;
+  const s = box.querySelector('svg'), W = ['BE BLESSED','BE FRUITFUL','MULTIPLY','REPLENISH','SUBDUE','HAVE DOMINION'];
+  const cx = 210, cy = 150; let t0 = 0, now = 0;
+  const draw = t => { now = t; const e = t - t0; s.innerHTML = '';
+    for (let k = 0; k < 4; k++){ const r = ((e*48 + k*55) % 220); s.append(mk('circle',{cx,cy,r,fill:'none',stroke:col('--gold'),'stroke-width':1.5,opacity:Math.max(0,1-r/220)*.8})); }
+    const lit = Math.min(1, e/6);
+    s.append(mk('circle',{cx,cy,r:30,fill:lit>=1?col('--gold'):col('--muted'),opacity:.25+.75*lit}));
+    s.append(mk('text',{x:cx,y:cy+5,'text-anchor':'middle','font-size':12,'font-family':'IBM Plex Mono, monospace',fill:col('--ink')},lit>=1?'ALIVE':'ADAM'));
+    W.forEach((w,i) => { const a = -Math.PI/2 + i*Math.PI*2/W.length, show = e > .6 + i*.8; if (!show) return;
+      const f = Math.min(1,(e-.6-i*.8)*2), r = 70 + 50*f;
+      s.append(mk('text',{x:cx+r*Math.cos(a),y:cy+r*Math.sin(a)+4,'text-anchor':'middle','font-size':13,'font-weight':700,'font-family':'Figtree, sans-serif',fill:col('--gold'),opacity:f},w)); });
+  };
+  const stop = reduce ? (draw(99), ()=>{}) : anim(draw);
+  box.querySelector('[data-a=again]').onclick = () => { t0 = now; if (reduce) draw(99); };
+  const cb = box.querySelector('[data-a=caps]'), say = box.querySelector('#say');
+  cb.onclick = () => { const on = cb.getAttribute('aria-pressed') !== 'true'; cb.setAttribute('aria-pressed', on); say.classList.toggle('caps', on); say.textContent = on ? 'THE BLESSING of the LORD, it maketh rich.' : 'The blessing of the Lord, it maketh rich.'; };
+  return stop;
+ },
+ relay(box){
+  box.innerHTML = `<div class="vtitle">One blessing, handed on</div><svg viewBox="0 0 440 330" role="img" aria-label="Flowchart of the blessing passing from Adam to the Church, with Ham and Japheth as dead ends"></svg><div class="cap" id="rcap">Select any name.</div>`;
+  const s = box.querySelector('svg');
+  const N = [['Adam',40,40,'Gen 1:28. Blessed first; broke it by connecting with Satan.'],['Noah',140,40,'Gen 9:1. The same words again after the Flood.'],['Shem',240,40,'Stayed with it. Tradition: Shem is Melchizedek.'],['Abram',340,40,'Gen 14:19. Blessed by Melchizedek with bread and wine.'],
+    ['Isaac',340,140,'Gen 26:12. Sowed in famine, reaped a hundredfold.'],['Jacob',240,140,'Gen 30:43. Increased exceedingly.'],['Joseph',140,140,'Gen 39:3. His master saw it.'],['Jesus',140,250,'Gal 3:13. Redeemed us from the curse; the Blessed One.'],['Church',300,250,'Gal 3:29. Abraham’s seed, heirs of the promise. Saul became Paul.']];
+  const D = [['Ham',110,110],['Japheth',190,110]];
+  const pathD = 'M40 40 L140 40 L240 40 L340 40 L340 140 L240 140 L140 140 L140 250 L300 250';
+  const p = mk('path',{d:pathD,fill:'none',stroke:col('--gold'),'stroke-width':3,opacity:.5}); s.append(p);
+  s.append(mk('path',{d:'M40 40 L40 110',stroke:col('--curse'),'stroke-width':2,'stroke-dasharray':'5 5',fill:'none'}));
+  s.append(mk('text',{x:40,y:128,'text-anchor':'middle','font-size':11,'font-family':'IBM Plex Mono, monospace',fill:col('--curse')},'THE FALL'));
+  D.forEach(([n,x,y]) => { s.append(mk('path',{d:`M140 40 L${x} ${y}`,stroke:col('--muted'),'stroke-width':1.5,'stroke-dasharray':'4 5',fill:'none'}));
+    s.append(mk('text',{x,y:y+16,'text-anchor':'middle','font-size':11,fill:col('--muted'),'font-family':'Figtree, sans-serif'},n+' ✕')); });
+  const cap = box.querySelector('#rcap');
+  N.forEach(([n,x,y,d]) => { const g = mk('g',{tabindex:0,role:'button','aria-label':n,style:'cursor:pointer'});
+    g.append(mk('circle',{cx:x,cy:y,r:22,fill:col('--surface'),stroke:col('--gold'),'stroke-width':2}));
+    g.append(mk('text',{x,y:y+4,'text-anchor':'middle','font-size':11.5,'font-weight':700,fill:col('--ink'),'font-family':'Figtree, sans-serif'},n));
+    const pick = () => cap.innerHTML = `<b>${n}.</b> ${d}`; g.onclick = pick; g.onkeydown = e => { if (e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(); } }; s.append(g); });
+  const orb = mk('circle',{r:7,fill:col('--gold')}); const glow = mk('circle',{r:16,fill:col('--gold'),opacity:.25}); s.append(glow); s.append(orb);
+  const L = p.getTotalLength();
+  const place = f => { const pt = p.getPointAtLength(L*f); orb.setAttribute('cx',pt.x); orb.setAttribute('cy',pt.y); glow.setAttribute('cx',pt.x); glow.setAttribute('cy',pt.y); };
+  if (reduce){ place(1); return ()=>{}; }
+  return anim(t => place((t/9) % 1));
+ },
+ mountains(box){
+  box.innerHTML = `<div class="vtitle">Deuteronomy 11:29 · two mountains</div><svg viewBox="0 0 440 240" role="img" aria-label="Mount Ebal and Mount Gerizim with a walker who moves toward the one you choose"></svg>
+   <div class="ctrl"><button class="btn" type="button" data-c="1" aria-pressed="true">Hearken (28:1–2)</button><button class="btn" type="button" data-c="0" aria-pressed="false">Will not hearken (28:15)</button></div>
+   <div class="cap" id="mcap"></div>
+   <div class="vtitle">Who does the smiting? · Exodus 12:23</div>
+   <div class="steps" id="smite"><span>Sin sown</span><i>→</i><span>Judgment = harvest</span><i>→</i><span>The destroyer</span><i>⟂</i><span>Blood on the door</span><i>→</i><span>Passed over</span></div>`;
+  const s = box.querySelector('svg'); let choice = 1, x = 300, tx = 300;
+  const draw = () => { s.innerHTML = '';
+    s.append(mk('polygon',{points:'20,210 110,40 200,210',fill:col('--curse-soft'),stroke:col('--curse'),'stroke-width':choice?1:3}));
+    s.append(mk('polygon',{points:'240,210 330,40 420,210',fill:col('--gold-soft'),stroke:col('--gold'),'stroke-width':choice?3:1}));
+    s.append(mk('text',{x:110,y:150,'text-anchor':'middle','font-size':13,'font-weight':700,fill:col('--curse')},'EBAL'));
+    s.append(mk('text',{x:110,y:168,'text-anchor':'middle','font-size':10.5,'font-family':'IBM Plex Mono, monospace',fill:col('--curse')},'the curse'));
+    s.append(mk('text',{x:330,y:150,'text-anchor':'middle','font-size':13,'font-weight':700,fill:col('--gold')},'GERIZIM'));
+    s.append(mk('text',{x:330,y:168,'text-anchor':'middle','font-size':10.5,'font-family':'IBM Plex Mono, monospace',fill:col('--gold')},'the blessing'));
+    s.append(mk('line',{x1:10,y1:222,x2:430,y2:222,stroke:col('--line'),'stroke-width':2}));
+    s.append(mk('circle',{cx:x,cy:212,r:8,fill:col('--ink')}));
+    s.append(mk('text',{x:220,y:236,'text-anchor':'middle','font-size':10,'font-family':'IBM Plex Mono, monospace',fill:col('--muted')},'“I HAVE ALREADY MADE MY CHOICE. I HAVE CHOSEN YOU.”')); };
+  const cap = box.querySelector('#mcap');
+  const set = c => { choice = c; tx = c ? 300 : 140; box.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', b.dataset.c==c));
+    cap.innerHTML = c ? '<b>28:2</b> “All these blessings shall come on thee, and overtake thee, if thou shalt hearken.”' : '<b>28:15</b> “If thou wilt not hearken… all these curses shall come upon thee, and overtake thee.” Same sentence shape, opposite direction.'; };
+  box.querySelectorAll('[data-c]').forEach(b => b.onclick = () => set(+b.dataset.c)); set(1);
+  const sp = [...box.querySelectorAll('#smite span')]; let k = 0;
+  const stop = anim(t => { x += (tx - x) * (reduce ? 1 : .06); draw(); const kk = Math.floor(t/1.1) % sp.length; if (kk !== k){ k = kk; sp.forEach((e,i) => e.classList.toggle('lit', i === k)); } });
+  return stop;
+ },
+ fountain(box){
+  box.innerHTML = `<div class="vtitle">Spirit · soul · body (1 Thess 5:23)</div><canvas width="840" height="600" aria-label="Particles flow from the spirit at the centre through soul and body"></canvas>
+   <div class="ctrl"><button class="btn" type="button" data-m="0" aria-pressed="false">Before the new birth</button><button class="btn" type="button" data-m="1" aria-pressed="false">Fear managed</button><button class="btn" type="button" data-m="2" aria-pressed="true">New creature</button></div><div class="cap" id="fcap"></div>`;
+  const c = box.querySelector('canvas'), ctx = c.getContext('2d'), cap = box.querySelector('#fcap');
+  let mode = 2, P = [];
+  const CAPS = ['<b>Old creature.</b> The fountain produces fear, and everything flowing out of the spirit is ungodly, however religious the person.','<b>Managed fear.</b> The bull rider and the nervous pilot: the soul holds fear in, decades of control, but the source never changes.','<b>New creature.</b> Faith and love flow from the spirit through soul and body. “Out of it are the issues of life.”'];
+  const set = m => { mode = m; cap.innerHTML = CAPS[m]; box.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m==m)); };
+  box.querySelectorAll('[data-m]').forEach(b => b.onclick = () => set(+b.dataset.m)); set(2);
+  const R = [70,160,250];
+  return anim(t => {
+    const W = 840, H = 600, cx = W/2, cy = H/2; ctx.clearRect(0,0,W,H);
+    const ring = (r, c2, lab) => { ctx.strokeStyle = c2; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx,cy,r,0,6.283); ctx.stroke(); ctx.fillStyle = col('--muted'); ctx.font = '500 20px "IBM Plex Mono", monospace'; ctx.fillText(lab, cx + r*.72, cy - r*.72); };
+    ring(R[0], col('--gold'), 'SPIRIT'); ring(R[1], col('--sky'), 'SOUL'); ring(R[2], col('--line'), 'BODY');
+    const pc = mode === 2 ? col('--gold') : col('--curse');
+    if (P.length < 160) for (let i = 0; i < 3; i++){ const a = Math.random()*6.283; P.push({r: 10, a, v: 1.6 + Math.random()*1.6}); }
+    P.forEach(q => { q.r += q.v * (reduce ? 0 : 1);
+      if (mode === 1 && q.r > R[1] - 6){ q.r = R[1] - 6; q.v = -Math.abs(q.v); }
+      if (q.r < 8) q.v = Math.abs(q.v);
+      ctx.fillStyle = pc; ctx.globalAlpha = mode === 2 ? Math.max(0, 1 - q.r/320) : .85; ctx.beginPath(); ctx.arc(cx + q.r*Math.cos(q.a), cy + q.r*Math.sin(q.a), 4, 0, 6.283); ctx.fill(); });
+    ctx.globalAlpha = 1; P = P.filter(q => q.r < 320);
+    ctx.fillStyle = col('--ink'); ctx.font = '700 22px Figtree, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(mode === 2 ? 'FAITH' : 'FEAR', cx, cy + 8); ctx.textAlign = 'start';
+  });
+ },
+ person(box){
+  box.innerHTML = `<div class="vtitle">“It’s not an it. It’s He.”</div><div class="eq" id="eq"></div>
+   <div class="vtitle">Which way does the arrow run?</div>
+   <div class="flipbox" id="fb"><div>BLESSED</div><button class="arr" type="button" aria-label="Flip the arrow">→</button><div>HEALED · WELL OFF</div></div>
+   <div class="cap" id="pcap"></div>`;
+  const names = ['THE BLESSING','= the anointing','= the Spirit of God','= the glory','= El Shaddai, more than enough','= Jesus, the BLESSED One'];
+  const eq = box.querySelector('#eq'), fb = box.querySelector('#fb'), cap = box.querySelector('#pcap'); let i = -1;
+  const tick = () => { i = (i+1) % names.length; eq.innerHTML = `<span>${names[i]}</span>`; };
+  tick(); const iv = reduce ? null : setInterval(tick, 1700);
+  const capt = rev => cap.innerHTML = rev ? '<b>The common way:</b> “I’ll know I’m blessed when I’m healed and the bills are paid.” Results first, identity later.' : '<b>The sermon’s way:</b> “I’m healed because I’m BLESSED. I’m financially well off because I’m BLESSED, and I’m aware of it.”';
+  fb.querySelector('.arr').onclick = () => { fb.classList.toggle('rev'); capt(fb.classList.contains('rev')); }; capt(false);
+  return () => clearInterval(iv);
+ },
+ road(box){
+  box.innerHTML = `<div class="vtitle">Genesis 37–41 · eight stops</div><svg viewBox="0 0 460 300" role="img" aria-label="Map of Joseph’s journey from Hebron to Pharaoh’s palace"></svg><div class="cap" id="jcap"></div>`;
+  const s = box.querySelector('svg'), cap = box.querySelector('#jcap');
+  const S = [['Hebron',40,40,'37:14','Sent by his father: “see whether it be well with thy brethren.”'],['Shechem',150,70,'37:15','Lost. “A certain man found him” who had overheard the brothers.'],['Dothan',260,40,'37:17','Found them. They plot to kill “this dreamer.”'],['The pit',380,80,'37:24','A dry cistern: Reuben talks them out of murder.'],
+    ['The caravan',330,170,'37:25','Ishmeelites “just happened” to pass, bound for Egypt.'],['Potiphar',200,150,'39:3','“His master saw that the LORD was with him.”'],['Prison',90,210,'39:21','Favour with the warden, which is the BLESSING in other words. Three more years.'],['The palace',260,265,'41:42','Pharaoh’s ring. “Yesterday a prisoner. Today prime minister.”']];
+  const d = 'M' + S.map(q => q[1]+' '+q[2]).join(' L');
+  const p = mk('path',{d,fill:'none',stroke:col('--gold'),'stroke-width':2.5,'stroke-dasharray':'2 6','stroke-linecap':'round'}); s.append(p);
+  let sel = 7;
+  const nodes = S.map(([n,x,y,r,t],i) => { const g = mk('g',{tabindex:0,role:'button','aria-label':n,style:'cursor:pointer'});
+    const c2 = mk('circle',{cx:x,cy:y,r:9,fill:col('--surface'),stroke:col(i===7?'--gold':'--ink'),'stroke-width':2}); g.append(c2);
+    g.append(mk('text',{x,y:y-15,'text-anchor':'middle','font-size':11.5,'font-weight':700,fill:col('--ink'),'font-family':'Figtree, sans-serif'},n));
+    const pick = () => { sel = i; cap.innerHTML = `<b>${n} · Gen ${r}.</b> ${t}`; nodes.forEach((nn,k) => nn.setAttribute('fill', k===i?col('--gold'):col('--surface'))); };
+    g.onclick = pick; g.onkeydown = e => { if (e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(); } }; s.append(g); g._pick = pick; return c2; });
+  const orb = mk('circle',{r:6,fill:col('--gold')}); s.append(orb); const L = p.getTotalLength();
+  s.querySelectorAll('g')[7]._pick();
+  if (reduce){ const pt = p.getPointAtLength(L); orb.setAttribute('cx',pt.x); orb.setAttribute('cy',pt.y); return ()=>{}; }
+  return anim(t => { const pt = p.getPointAtLength(L * ((t/12) % 1)); orb.setAttribute('cx',pt.x); orb.setAttribute('cy',pt.y); p.setAttribute('stroke-dashoffset', -t*12); });
+ },
+ toil(box){
+  box.innerHTML = `<div class="vtitle">Two economies</div><svg viewBox="0 0 460 230" role="img" aria-label="A closed red toil cycle beside a gold flow that ends in overflow"></svg>
+   <div class="vtitle">Mark 6:41 · he blessed</div><canvas width="880" height="200" aria-label="Five loaves and two fish multiply"></canvas>
+   <div class="ctrl"><button class="btn" type="button" data-a="bless">He blessed it</button><span class="readout"><span>Fed <b id="fed">0</b> men</span><span>Left over <b id="bk">0</b> baskets</span></span></div>`;
+  const s = box.querySelector('svg'), c = box.querySelector('canvas'), ctx = c.getContext('2d');
+  const cyc = ['Rise early','Anxious labour','Bread of sorrows','Not enough'], fl = ['Assignment','Work hard','Seed','Give','Overflow'];
+  let started = -1, T = 0;
+  const stop = anim(t => { T = t; s.innerHTML = '';
+    s.append(mk('text',{x:105,y:18,'text-anchor':'middle','font-size':11,'font-family':'IBM Plex Mono, monospace',fill:col('--curse')},'TOIL · Ps 127:2'));
+    s.append(mk('circle',{cx:105,cy:120,r:72,fill:'none',stroke:col('--curse'),'stroke-width':2.5,'stroke-dasharray':'8 8','stroke-dashoffset':reduce?0:-t*30}));
+    cyc.forEach((w,i) => { const a = -Math.PI/2 + i*Math.PI/2 + (reduce?0:t*.35); s.append(mk('rect',{x:105+72*Math.cos(a)-44,y:120+72*Math.sin(a)-11,width:88,height:22,rx:11,fill:col('--curse-soft')}));
+      s.append(mk('text',{x:105+72*Math.cos(a),y:120+72*Math.sin(a)+4,'text-anchor':'middle','font-size':10.5,fill:col('--curse'),'font-weight':600},w)); });
+    s.append(mk('text',{x:330,y:18,'text-anchor':'middle','font-size':11,'font-family':'IBM Plex Mono, monospace',fill:col('--gold')},'BLESSING · Eph 4:28'));
+    s.append(mk('path',{d:'M330 34 L330 214',stroke:col('--gold'),'stroke-width':2.5,'stroke-dasharray':'8 8','stroke-dashoffset':reduce?0:-t*30,fill:'none'}));
+    fl.forEach((w,i) => { const y = 40 + i*42, last = i === fl.length-1; s.append(mk('rect',{x:270,y:y-2,width:120,height:26,rx:13,fill:last?col('--gold'):col('--gold-soft')}));
+      s.append(mk('text',{x:330,y:y+15,'text-anchor':'middle','font-size':11.5,'font-weight':700,fill:last?col('--bg'):col('--gold')},w)); });
+    // loaves
+    const W = 880, H = 200; ctx.clearRect(0,0,W,H);
+    const e = started < 0 ? 0 : Math.min(1, (t - started)/3.2);
+    const n = Math.round(7 + e * 233);
+    for (let i = 0; i < n; i++){ const x = 20 + (i % 30) * 28, y = 22 + Math.floor(i/30) * 22; ctx.fillStyle = i < 5 || (i >= 7 && i % 7 < 5) ? col('--gold') : col('--oil');
+      ctx.beginPath(); if (i < 5 || (i>=7 && i%7<5)) ctx.ellipse(x, y, 10, 6, 0, 0, 6.283); else ctx.ellipse(x, y, 11, 4, .3, 0, 6.283); ctx.fill(); }
+    box.querySelector('#fed').textContent = Math.round(e*5000).toLocaleString(); box.querySelector('#bk').textContent = Math.round(e*12);
+  });
+  box.querySelector('[data-a=bless]').onclick = () => { started = reduce ? T - 10 : T; };
+  return stop;
+ },
+ double(box){
+  box.innerHTML = `<div class="vtitle">A penny, doubled daily</div><svg viewBox="0 0 460 210" role="img" aria-label="Bar chart of a penny doubled for thirty days"></svg>
+   <input type="range" min="1" max="30" value="30" id="dday" aria-label="Day">
+   <div class="readout"><span>Day <b id="dd">30</b></span><span>That day <b id="dv"></b></span><span>Running total <b id="dt"></b></span></div>
+   <div class="ctrl"><button class="btn" type="button" data-a="play">Play 30 days</button></div>
+   <div class="vtitle">Deuteronomy 28:3–8 · where it overtakes you</div><div class="tiles" id="tiles"></div>`;
+  const s = box.querySelector('svg'), r = box.querySelector('#dday'); const val = d => 0.01 * Math.pow(2, d-1);
+  const fmt = v => '$' + v.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+  const draw = d => { s.innerHTML = ''; const max = val(30), bw = 13;
+    [0, .5, 1].forEach(f => { const y = 190 - 170*f; s.append(mk('line',{x1:40,y1:y,x2:455,y2:y,stroke:col('--line')})); s.append(mk('text',{x:36,y:y+4,'text-anchor':'end','font-size':10,'font-family':'IBM Plex Mono, monospace',fill:col('--muted')}, f ? '$'+(max*f/1e6).toFixed(1)+'M' : '$0')); });
+    for (let i = 1; i <= 30; i++){ const h = Math.max(1.5, 170 * val(i)/max); s.append(mk('rect',{x:42 + (i-1)*13.8, y:190-h, width:bw-2, height:h, rx:2, fill: i<=d ? col('--gold') : col('--line')})); }
+    s.append(mk('text',{x:42,y:205,'font-size':10,'font-family':'IBM Plex Mono, monospace',fill:col('--muted')},'day 1')); s.append(mk('text',{x:455,y:205,'text-anchor':'end','font-size':10,'font-family':'IBM Plex Mono, monospace',fill:col('--muted')},'day 30'));
+    box.querySelector('#dd').textContent = d; box.querySelector('#dv').textContent = fmt(val(d)); box.querySelector('#dt').textContent = fmt(0.01*(Math.pow(2,d)-1)); };
+  r.oninput = () => draw(+r.value); draw(30);
+  let iv; box.querySelector('[data-a=play]').onclick = () => { clearInterval(iv); let d = 1; r.value = 1; draw(1); iv = setInterval(() => { d++; r.value = d; draw(d); if (d >= 30) clearInterval(iv); }, reduce ? 1 : 140); };
+  const T = [['3','In the city'],['3','In the field'],['4','Fruit of your body'],['4','Fruit of your ground'],['4','Increase of your cattle'],['4','Your “kine”: equipment'],['5','Basket and store'],['6','Coming in'],['6','Going out'],['7','Enemies flee seven ways'],['8','Your storehouses'],['8','All you set your hand to']];
+  box.querySelector('#tiles').innerHTML = T.map(([v,t],i) => `<div class="tile" style="animation-delay:${i*70}ms"><b>28:${v}</b>${t}</div>`).join('');
+  return () => clearInterval(iv);
+ },
+ identity(box){
+  box.innerHTML = `<div class="vtitle">Tap each card · who are you?</div><div class="idflip" id="idf"></div>
+   <div class="vtitle">A quality decision</div><div class="steps" id="qd"><span>Based on the Word</span><i>→</i><span>No more argument</span><i>→</i><span>No retreat</span></div>
+   <div class="vtitle">A faith partner</div><div class="dialog"><p>“Boy, that hurts. I just think it’s never gonna heal.”</p><p>“If you say so.”</p><p>“No, no. It’s healed. I’m healed by the stripes of Jesus.”</p></div>`;
+  const I = [['The sick, trying to get healed','The healed. The devil is trying to steal my health.'],['The broke, trying to get money','The prosperous. Satan is a thief.'],['Blessed once I feel blessed','Blessed because He said so (Gal 3:9).'],['A doubter','A believer. I can do all things through Christ.']];
+  const f = box.querySelector('#idf');
+  I.forEach(([a,b]) => { const bt = el('button',{type:'button','aria-pressed':'false'},`<small>Curse talk</small>${a}`);
+    bt.onclick = () => { const on = !bt.classList.contains('on'); bt.classList.toggle('on', on); bt.setAttribute('aria-pressed', on); bt.innerHTML = on ? `<small>Say it this way</small>${b}` : `<small>Curse talk</small>${a}`; }; f.append(bt); });
+  const sp = [...box.querySelectorAll('#qd span')]; let k = -1;
+  const iv = setInterval(() => { k = (k+1) % (sp.length+1); sp.forEach((e,i) => e.classList.toggle('lit', i < k)); }, reduce ? 99999 : 900);
+  if (reduce) sp.forEach(e => e.classList.add('lit'));
+  return () => clearInterval(iv);
+ },
+ wells(box){
+  box.innerHTML = `<div class="vtitle">Genesis 26:20–33 · four wells</div><svg viewBox="0 0 460 210" role="img" aria-label="Four wells fill with water one after another"></svg><div class="cap" id="wcap"></div><div class="ctrl"><button class="btn" type="button" data-a="dig">Dig again</button></div>`;
+  const s = box.querySelector('svg'), cap = box.querySelector('#wcap');
+  const Wl = [['Esek','contention','“The water is ours.” He let it go and dug again.'],['Sitnah','hatred','They strove for that one too. He moved on.'],['Rehoboth','room','“Now the LORD hath made room for us, and we shall be fruitful.” Genesis 1:28 again.'],['Beersheba','the oath','Abimelech came asking for a covenant: “We saw certainly that the LORD was with thee.” The same day: “We have found water.”']];
+  let t0 = 0, last = -1, T = 0;
+  const stop = anim(t => { T = t; const e = reduce ? 99 : (t - t0); s.innerHTML = '';
+    s.append(mk('rect',{x:0,y:150,width:460,height:60,fill:col('--gold-soft'),opacity:.6}));
+    Wl.forEach(([n,m],i) => { const x = 30 + i*110, fill = Math.max(0, Math.min(1, (e - i*2.2)/1.4)), taken = i < 2 && e > i*2.2 + 1.8;
+      s.append(mk('rect',{x,y:70,width:70,height:110,rx:8,fill:col('--surface'),stroke:col(i===3?'--gold':'--ink'),'stroke-width':2}));
+      s.append(mk('rect',{x:x+4,y:176 - 102*fill,width:62,height:102*fill,rx:5,fill:col('--sky'),opacity:.75}));
+      s.append(mk('text',{x:x+35,y:58,'text-anchor':'middle','font-size':13,'font-weight':700,fill:col('--ink')},n));
+      s.append(mk('text',{x:x+35,y:200,'text-anchor':'middle','font-size':10.5,'font-family':'IBM Plex Mono, monospace',fill:col('--muted')},m));
+      if (taken) s.append(mk('text',{x:x+35,y:130,'text-anchor':'middle','font-size':12,'font-weight':700,fill:col('--curse'),transform:`rotate(-14 ${x+35} 130)`},'SEIZED'));
+      if (i < 3) s.append(mk('text',{x:x+90,y:130,'text-anchor':'middle','font-size':18,fill:col('--gold')},'→')); });
+    const cur = Math.min(3, Math.floor(e/2.2)); if (cur !== last){ last = cur; cap.innerHTML = `<b>${Wl[cur][0]}.</b> ${Wl[cur][2]}`; }
+  });
+  box.querySelector('[data-a=dig]').onclick = () => { t0 = T; last = -1; };
+  return stop;
+ },
+ assign(box){
+  box.innerHTML = `<div class="vtitle">From destiny to blessing a place</div><svg viewBox="0 0 460 250" role="img" aria-label="Flowchart from the book of destinies to blessing the place you are sent"></svg>
+   <div class="vtitle">Bud’s story · the modern Joseph</div><div class="steps" id="bud"><span>Works for nothing</span><i>→</i><span>3 years, no pay, no uniform</span><i>→</i><span>Mechanics: “Pay Bud or we leave”</span><i>→</i><span>KCM’s finest mechanic</span><i>→</i><span>Supervisor of 250 at American</span></div>`;
+  const s = box.querySelector('svg');
+  const F = [['Book of destinies','Ps 139:16',20,20],['Graces show early','singing, flying',170,20],['Find God’s will','Oral Roberts',320,20],['Don’t confer','Gal 1:16',320,110],['Work on assignment','Eph 4:28',170,110],['Solve a problem','a job is a problem solver',20,110],['Excel','Gen 39:3',20,200],['Bless the place','Deut 28:8',240,200]];
+  const stop = anim(t => { s.innerHTML = ''; const lit = reduce ? F.length : Math.floor(t*1.2) % (F.length + 3);
+    const cen = i => [F[i][2]+60, F[i][3]+20];
+    for (let i = 0; i < F.length-1; i++){ const [x1,y1] = cen(i), [x2,y2] = cen(i+1); s.append(mk('line',{x1,y1,x2,y2,stroke:i < lit-1 ? col('--gold') : col('--line'),'stroke-width':2.5,'stroke-dasharray':'6 6','stroke-dashoffset':reduce?0:-t*24})); }
+    F.forEach(([a,b,x,y],i) => { const on = i < lit; s.append(mk('rect',{x,y,width:120,height:40,rx:10,fill:on?col('--gold-soft'):col('--surface'),stroke:on?col('--gold'):col('--line'),'stroke-width':2}));
+      s.append(mk('text',{x:x+60,y:y+17,'text-anchor':'middle','font-size':11.5,'font-weight':700,fill:col('--ink')},a));
+      s.append(mk('text',{x:x+60,y:y+31,'text-anchor':'middle','font-size':9.5,'font-family':'IBM Plex Mono, monospace',fill:col('--muted')},b)); });
+  });
+  const sp = [...box.querySelectorAll('#bud span')]; let k = -1; const iv = setInterval(() => { k = (k+1) % (sp.length + 2); sp.forEach((e,i) => e.classList.toggle('lit', i <= k)); }, reduce ? 99999 : 1000);
+  if (reduce) sp.forEach(e => e.classList.add('lit'));
+  return () => { stop(); clearInterval(iv); };
+ },
+ oath(box){
+  box.innerHTML = `<div class="vtitle">Hebrews 9:16–17 · how a will is probated</div><div class="steps" id="will"><span>The will is sworn</span><i>→</i><span>The Testator dies</span><i>→</i><span>The heirs inherit</span><i>→</i><span>He rises to probate His own will</span></div>
+   <div class="cap" id="ocap"></div><div class="ctrl"><button class="btn" type="button" data-a="prev">← Step</button><button class="btn" type="button" data-a="next">Step →</button></div>
+   <div class="vtitle">Hebrews 6:18–19 · an anchor within the veil</div><svg viewBox="0 0 460 200" role="img" aria-label="An anchor line runs from the soul through the veil into the holiest place, held by two pillars: the promise and the oath"></svg>`;
+  const C2 = ['God swore by Himself, “Surely blessing I will bless thee” (Heb 6:13–14), and swore every word of the new covenant to Jesus.','“A testament is of force after men are dead” (9:17). Jesus died, made a curse for us on the tree (Gal 3:13).','We inherited: “If ye be Christ’s, then are ye Abraham’s seed, and heirs according to the promise” (Gal 3:29).','He rose and “entered in once into the holy place, having obtained eternal redemption for us” (9:12). The sermon: He rose “to probate His own will.”'];
+  const sp = [...box.querySelectorAll('#will span')], cap = box.querySelector('#ocap'); let st = 0;
+  const set = i => { st = (i + 4) % 4; sp.forEach((e,k) => e.classList.toggle('lit', k <= st)); cap.innerHTML = `<b>Step ${st+1}.</b> ${C2[st]}`; };
+  box.querySelector('[data-a=prev]').onclick = () => set(st-1); box.querySelector('[data-a=next]').onclick = () => set(st+1); set(0);
+  const s = box.querySelector('svg');
+  return anim(t => { s.innerHTML = '';
+    s.append(mk('rect',{x:300,y:10,width:150,height:180,rx:10,fill:col('--gold-soft')}));
+    for (let i = 0; i < 8; i++) s.append(mk('line',{x1:300 + 3*Math.sin(t*1.4+i),y1:10+i*24,x2:300 + 3*Math.sin(t*1.4+i+1),y2:34+i*24,stroke:col('--curse'),'stroke-width':4}));
+    s.append(mk('text',{x:375,y:30,'text-anchor':'middle','font-size':10,'font-family':'IBM Plex Mono, monospace',fill:col('--gold')},'WITHIN THE VEIL'));
+    [['PROMISE',150],['OATH',215]].forEach(([n,x]) => { s.append(mk('rect',{x,y:60,width:34,height:120,rx:4,fill:col('--surface'),stroke:col('--ink'),'stroke-width':1.5})); s.append(mk('text',{x:x+17,y:52,'text-anchor':'middle','font-size':10,'font-weight':700,fill:col('--ink')},n)); });
+    s.append(mk('path',{d:'M60 110 C 160 40, 260 40, 380 110',fill:'none',stroke:col('--gold'),'stroke-width':3,'stroke-dasharray':'7 6','stroke-dashoffset':reduce?0:-t*22}));
+    s.append(mk('circle',{cx:50,cy:115,r:26,fill:col('--sky-soft'),stroke:col('--sky'),'stroke-width':2})); s.append(mk('text',{x:50,y:119,'text-anchor':'middle','font-size':11,'font-weight':700,fill:col('--sky')},'SOUL'));
+    const ay = 112 + (reduce ? 0 : 3*Math.sin(t*2));
+    s.append(mk('path',{d:`M380 ${ay-22} L380 ${ay+14} M366 ${ay+4} Q380 ${ay+22} 394 ${ay+4} M372 ${ay-16} L388 ${ay-16}`,fill:'none',stroke:col('--ink'),'stroke-width':3,'stroke-linecap':'round'}));
+    s.append(mk('text',{x:380,y:170,'text-anchor':'middle','font-size':10,'font-family':'IBM Plex Mono, monospace',fill:col('--muted')},'SURE AND STEADFAST'));
+  });
+ },
+ pipe(box){
+  box.innerHTML = `<div class="vtitle">The pipe in Stroud, Oklahoma</div><svg viewBox="0 0 460 150" role="img" aria-label="A pipe carrying glory; offences narrow the flow"></svg>
+   <div class="readout"><span>Flow <b id="pf">100%</b></span></div><div class="meter"><i id="pm" style="width:100%"></i></div>
+   <div class="vtitle">Add what hasn’t been repented of</div><div class="chips" id="off"></div>
+   <div class="ctrl"><button class="btn" type="button" data-a="rep">Repent and forgive</button></div><div class="cap" id="pcap2">1 Corinthians 13:4–7: agape is not easily provoked, thinks no evil, bears all things.</div>`;
+  const O = ['The bad cantaloupes','Not easily provoked? I was','An old grudge','Envy (13:4)','“Puffed up” (13:4)','Thinking evil (13:5)'];
+  const on = new Set(), chips = box.querySelector('#off');
+  O.forEach((o,i) => { const b = el('button',{type:'button','aria-pressed':'false'},o); b.onclick = () => { on.has(i) ? on.delete(i) : on.add(i); b.setAttribute('aria-pressed', on.has(i)); upd(); }; chips.append(b); });
+  const flow = () => Math.max(.06, 1 - on.size*.16);
+  const upd = () => { const f = Math.round(flow()*100); box.querySelector('#pf').textContent = f + '%'; box.querySelector('#pm').style.width = f + '%'; };
+  box.querySelector('[data-a=rep]').onclick = () => { on.clear(); chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed','false')); upd(); };
+  const s = box.querySelector('svg'); let P = [];
+  return anim(t => { s.innerHTML = ''; const f = flow(), gap = 44 * f;
+    s.append(mk('rect',{x:10,y:45,width:440,height:60,rx:12,fill:col('--surface'),stroke:col('--ink'),'stroke-width':2}));
+    [...on].forEach((k,i) => { s.append(mk('rect',{x:60 + i*62, y:49, width:40, height:22, rx:6, fill:col('--curse'), opacity:.55})); s.append(mk('rect',{x:60 + i*62, y:79, width:40, height:22, rx:6, fill:col('--curse'), opacity:.55})); });
+    if (P.length < 70 * f + 6) P.push({x:14, y:75 + (Math.random()-.5)*Math.max(8, 44 - on.size*7)});
+    P.forEach(q => q.x += (reduce ? 0 : 3.2 * (0.35 + f)));
+    P = P.filter(q => q.x < 445);
+    P.forEach(q => s.append(mk('circle',{cx:q.x, cy:q.y, r:3.5, fill:col('--gold')})));
+    s.append(mk('text',{x:230,y:30,'text-anchor':'middle','font-size':10.5,'font-family':'IBM Plex Mono, monospace',fill:col('--muted')},'“THAT’S MY GLORY COMING DOWN THAT PIPE”'));
+    s.append(mk('text',{x:230,y:132,'text-anchor':'middle','font-size':10.5,'font-family':'IBM Plex Mono, monospace',fill:col('--muted')},'FAITH WORKETH BY LOVE · GAL 5:6'));
+  });
+ },
+};
+
+/* -- player -- */
+let curLesson = 0, stopViz = () => {};
+function renderRail(){
+  const rail = $('#rail'); rail.innerHTML = '';
+  MOVES.forEach(([k,name,ids]) => { rail.append(el('div',{class:'mv'},`${k} · ${name}`));
+    ids.forEach(i => { const b = el('button',{type:'button','aria-current':i===curLesson},`<span class="k">${String(i+1).padStart(2,'0')}</span><span>${LESSONS[i].t}</span>`); b.onclick = () => openLesson(i, true); rail.append(b); }); });
+}
+function openLesson(i, scroll){
+  curLesson = (i + LESSONS.length) % LESSONS.length; stopViz();
+  const L = LESSONS[curLesson], st = $('#stage');
+  st.classList.remove('enter'); void st.offsetWidth; st.classList.add('enter');
+  st.innerHTML = `<div class="st-head"><div class="eyebrow">Lesson ${String(curLesson+1).padStart(2,'0')} of ${LESSONS.length} · ${MOVES.find(m => m[2].includes(curLesson))[1]}</div><h3>${L.t}</h3><p class="sub">${L.s}</p>
+    <div class="from"><span>Drawn from</span>${L.from.map(k => `<a href="https://www.youtube.com/watch?v=${VID[k][0]}" target="_blank" rel="noopener">${VID[k][1]}</a>`).join('')}</div></div>
+    <p class="keyverse">“${L.v[0].replace(/^“|”$/g,'')}”<span class="ref">${L.v[1]} KJV</span></p>
+    <div class="st-body"><ol class="pts">${L.p.map(x => `<li><span>${x}</span></li>`).join('')}</ol><div class="viz" id="viz"></div></div>
+    <div class="check"><b>Check it yourself</b>${L.check}</div>
+    <div class="st-nav"><button class="btn" type="button" id="lPrev">← ${LESSONS[(curLesson+LESSONS.length-1)%LESSONS.length].t}</button><button class="btn" type="button" id="lNext">${LESSONS[(curLesson+1)%LESSONS.length].t} →</button></div>`;
+  stopViz = VIZ[L.viz]($('#viz')) || (() => {});
+  $('#lPrev').onclick = () => openLesson(curLesson-1, true); $('#lNext').onclick = () => openLesson(curLesson+1, true);
+  renderRail(); drawSeriesMap();
+  if (scroll) $('#stage').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+}
+function drawSeriesMap(){
+  const s = $('#seriesMap'); if (!s) return; s.innerHTML = '';
+  const colX = [20, 270, 520, 770], w = 210;
+  const pos = {};
+  MOVES.forEach(([k,name,ids],m) => {
+    s.append(mk('text',{x:colX[m],y:24,'font-size':12,'font-family':'IBM Plex Mono, monospace','letter-spacing':'1.5',fill:col('--gold')},`${k} · ${name.toUpperCase()}`));
+    ids.forEach((i,r) => { const y = 40 + r*50; pos[i] = [colX[m], y]; });
+  });
+  const order = MOVES.flatMap(m => m[2]);
+  for (let k = 0; k < order.length - 1; k++){ const [x1,y1] = pos[order[k]], [x2,y2] = pos[order[k+1]]; const a = [x1+w/2, y1+36], b = [x2+w/2, y2];
+    const sameCol = x1 === x2; const d = sameCol ? `M${a[0]} ${a[1]} L${b[0]} ${b[1]}` : `M${x1+w} ${y1+18} C ${x1+w+30} ${y1+18}, ${x2-30} ${y2+18}, ${x2} ${y2+18}`;
+    s.append(mk('path',{d,fill:'none',stroke:col('--line'),'stroke-width':2,class:reduce?'':'flow'})); }
+  order.forEach(i => { const [x,y] = pos[i], on = i === curLesson;
+    const g = mk('g',{class:'sm-node',tabindex:0,role:'button','aria-label':`Lesson ${i+1}: ${LESSONS[i].t}`,'aria-pressed':on});
+    g.append(mk('rect',{x,y,width:w,height:36,rx:10,fill:on?col('--gold'):col('--surface'),stroke:col('--gold'),'stroke-width':on?2:1.2}));
+    g.append(mk('text',{x:x+12,y:y+23,'font-size':11,'font-family':'IBM Plex Mono, monospace',fill:on?col('--bg'):col('--gold')},String(i+1).padStart(2,'0')));
+    g.append(mk('text',{x:x+38,y:y+23,'font-size':13,'font-weight':700,fill:on?col('--bg'):col('--ink')},LESSONS[i].t.length > 24 ? LESSONS[i].t.slice(0,23)+'…' : LESSONS[i].t));
+    const pick = () => openLesson(i, true); g.onclick = pick; g.onkeydown = e => { if (e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(); } };
+    s.append(g); });
+}
+openLesson(0, false);
 
 /* ---------- practice ---------- */
 const AREAS = {
@@ -814,6 +1287,8 @@ const AREAS = {
   Giving:['I am blessed to be a blessing. God makes all grace abound toward me, so I have all sufficiency in all things and abound to every good work.','Gen 12:2 · 2 Cor 9:8'],
   Work:['Whatever I set my hand to is blessed. The Lord makes all that I do to prosper, and people see it.','Deut 28:8 · Gen 39:3'],
   Family:['As for me and my house, we will serve the LORD. My children are taught of the Lord, and great is their peace.','Josh 24:15 · Isa 54:13'],
+  Identity:['I am not the sick trying to get healed; I am the healed. I am not the broke trying to get money; I am the BLESSED of the Lord.','Gal 3:9 · 1 Pet 2:24'],
+  Love:['I walk in love. I am quick to forgive and quick to repent, so my faith works by love and nothing clogs the flow.','Gal 5:6 · Mark 11:25'],
   Protection:['No evil shall befall me, neither shall any plague come near my dwelling. He gives His angels charge over me.','Ps 91:10–11'],
 };
 (() => {
@@ -841,6 +1316,10 @@ const QZ = [
   ['Which verse is the hinge of the Great Exchange?',['Galatians 3:13–14','Romans 8:28','John 10:10'],0,'Christ redeemed us from the curse so the blessing of Abraham might come on the Gentiles.'],
   ['Why do the books say God gives the power to get wealth?',['So believers can retire early','To establish His covenant and give to those in need','As a reward for tithing'],1,'Deut 8:18 and Eph 4:28 are the books’ stated purpose.'],
   ['What does Gloria tell people with lingering symptoms to do?',['Assume God said no','Stand, keeping the Word before their eyes','Stop all medical treatment'],1,'Chapter 5, “Having Done All, Stand” (Eph 6:13).'],
+  ['According to the series, what was the first sound a human ear ever heard?',['Adam naming the animals','THE BLESSING: be fruitful, multiply…','The serpent’s question'],1,'Lesson 1: Adam was lifeless until God spoke, so the blessing was the first thing he heard.'],
+  ['Which son of Noah “stayed with” the blessing, later identified with Melchizedek?',['Ham','Japheth','Shem'],2,'Lesson 2: Jewish tradition identifies Shem with Melchizedek.'],
+  ['What did Isaac name the well where he finally had no strife?',['Esek','Rehoboth','Sitnah'],1,'Lesson 10: Rehoboth means “room”: “we shall be fruitful in the land.”'],
+  ['A penny doubled daily for 30 days totals about…',['$10.7 million','$300,000','$1 million'],0,'Lesson 8: Day 30 alone is $5.37 million; all 30 days add up to $10.74 million.'],
   ['“No sorrow” in Proverbs 10:22 echoes which curse?',['Genesis 3:17, the toil curse','Exodus 20, the Law','Numbers 21, the serpents'],0,'ʿetseb and ʿitstsābôn share a root: painful toil.'],
 ];
 (() => {
