@@ -290,6 +290,44 @@ details.ob summary h3{font-family:var(--f-body);font-weight:600;font-size:1.02re
 .chips button[aria-pressed="true"]{background:var(--curse);color:#fff;border-color:var(--curse)}
 .meter{height:8px;border-radius:9px;background:var(--surface);overflow:hidden}
 .meter i{display:block;height:100%;background:var(--oil);transition:width .5s}
+
+/* ---------- two systems study ---------- */
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px;margin-bottom:20px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 56px);z-index:20}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:600 .86rem var(--f-body);border:0;background:none;color:var(--muted);padding:.5rem .9rem;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.tabs button:focus-visible{outline:2px solid var(--gold)}
+.part{display:grid;gap:22px}
+.part.enter{animation:stageIn .5s cubic-bezier(.2,.7,.2,1)}
+.part-head{display:grid;gap:8px}
+.part-head h3{font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.1}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px;min-width:0}
+.card svg,.card canvas{width:100%;height:auto;display:block}
+.matrix{width:100%;border-collapse:collapse;font-size:.9rem}
+.matrix th,.matrix td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.matrix th{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.matrix td:nth-child(2){color:var(--curse)} .matrix td:nth-child(3){color:var(--gold)}
+.matrix tr{cursor:pointer;transition:background .3s}
+.matrix tr.hl td{background:var(--surface-2)}
+.matrix td:first-child{font-weight:700;white-space:nowrap}
+.mtx-wrap{overflow-x:auto}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.cases button{font:inherit;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:12px;cursor:pointer;display:grid;gap:4px}
+.cases button small{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.cases button[aria-pressed="true"]{border-color:var(--gold);background:var(--gold-soft)}
+.habits{display:grid;gap:8px;list-style:none;margin:0;padding:0}
+.habits li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--surface-2);border-radius:10px;padding:10px 12px}
+.habits input{width:20px;height:20px;accent-color:var(--gold)}
+.streak{display:flex;gap:4px}
+.streak i{width:14px;height:14px;border-radius:4px;background:var(--line)}
+.streak i.on{background:var(--gold)}
+.stat-row{display:flex;flex-wrap:wrap;gap:10px}
+.stat-row div{background:var(--surface-2);border-radius:10px;padding:10px 14px;display:grid}
+.stat-row b{font-family:var(--f-display);font-size:1.5rem;color:var(--gold);font-weight:400}
+.stat-row small{color:var(--muted);font-size:.78rem}
+
 /* ---------- practice ---------- */
 .practice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
 @media (max-width:860px){.practice{grid-template-columns:minmax(0,1fr)}}
@@ -319,7 +357,7 @@ footer ul{margin:8px 0 0;padding-left:18px}
     <p class="thesis">One empowerment spoken over Adam, lost in the Fall, re-spoken to Abraham, bought back at the Cross and received by faith. Follow the line through Scripture, see how the sources argue it, and test it against the strongest objections.</p>
     <p class="verse-plate">“Look now toward heaven, and tell the stars, if thou be able to number them… So shall thy seed be.”<span class="ref">Genesis 15:5 · the stars above are drawn as that lineage</span></p>
     <div class="stats" role="list">
-      <div role="listitem"><b>13</b><small>lessons built from 22 transcribed messages</small></div>
+      <div role="listitem"><b>24</b><small>messages transcribed: 13 lessons and a 7-part study</small></div>
       <div role="listitem"><b>6</b><small>books read cover to cover (7 PDFs; one is a retitled reprint)</small></div>
       <div role="listitem"><b>237k</b><small>words analyzed for citations &amp; themes</small></div>
       <div role="listitem"><b>Mark 11:23</b><small>the single most-cited verse across the books</small></div>
@@ -329,7 +367,7 @@ footer ul{margin:8px 0 0;padding-left:18px}
 
 <nav class="toc" aria-label="Chapters">
   <div class="wrap">
-    <a href="#story">Story</a><a href="#exchange">Exchange</a><a href="#series">The Series</a><a href="#health">Divine Health</a><a href="#prosperity">Prosperity Map</a><a href="#receive">How to Receive</a><a href="#data">The Data</a><a href="#objections">Objections</a><a href="#practice">Practice</a>
+    <a href="#story">Story</a><a href="#exchange">Exchange</a><a href="#series">The Series</a><a href="#systems">Two Systems</a><a href="#health">Divine Health</a><a href="#prosperity">Prosperity Map</a><a href="#receive">How to Receive</a><a href="#data">The Data</a><a href="#objections">Objections</a><a href="#practice">Practice</a>
     <button class="btn theme" id="themeBtn" type="button" aria-label="Switch colour theme">◐ Theme</button>
   </div>
 </nav>
@@ -387,11 +425,25 @@ footer ul{margin:8px 0 0;padding-left:18px}
   </div>
 </section>
 
+
+<!-- ================= TWO SYSTEMS ================= -->
+<section class="chapter" id="systems">
+  <div class="wrap">
+    <div class="chap-head">
+      <div class="eyebrow">Chapter 4 · Two messages, one deep study</div>
+      <h2>Two Systems: Babylon or THE BLESSING</h2>
+      <p class="lede">Built from two more messages: <a href="https://www.youtube.com/watch?v=4V51SKkDNcc" target="_blank" rel="noopener">“The BLESSING System vs. Babylonian System”</a> (Omaha Victory Campaign, 2022) and <a href="https://www.youtube.com/watch?v=PWW_y_AmH-k" target="_blank" rel="noopener">“Covenant Abundance of All Things”</a> (1998). Both full transcripts are in the repository. Seven parts: the contrast, how covenant works, what abundance means, the one anointing, the hundredfold in both directions, the covenant of peace, and a practice lab of real situations.</p>
+    </div>
+    <div class="tabs" role="tablist" id="sysTabs" aria-label="Study parts"></div>
+    <div class="part" id="sysPart" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
 <!-- ================= HEALTH ================= -->
 <section class="chapter" id="health">
   <div class="wrap">
     <div class="chap-head">
-      <div class="eyebrow">Chapter 4 · Gloria Copeland, God's Prescription for Divine Health</div>
+      <div class="eyebrow">Chapter 5 · Gloria Copeland, God's Prescription for Divine Health</div>
       <h2>Proverbs 4:20–22, written up as a prescription</h2>
       <p class="lede">Gloria Copeland's book reads Proverbs 4 as a doctor's order: the Hebrew word translated “health” in verse 22 (<i>marpē'</i>) also means <i>medicine</i>. The Word is the medicine and the four verbs are the directions for taking it. Tick a direction as you do it today.</p>
     </div>
@@ -424,7 +476,7 @@ footer ul{margin:8px 0 0;padding-left:18px}
 <section class="chapter" id="prosperity">
   <div class="wrap">
     <div class="chap-head">
-      <div class="eyebrow">Chapter 5 · Laws of Prosperity · God's Will Is Prosperity · Blessed to Be a Blessing · 40 Days</div>
+      <div class="eyebrow">Chapter 6 · Laws of Prosperity · God's Will Is Prosperity · Blessed to Be a Blessing · 40 Days</div>
       <h2>A mind map of biblical prosperity, as the books teach it</h2>
       <p class="lede">Four books from 1974 to 2011 give the same structure: God is the source, the covenant is the purpose, spiritual laws are the mechanism, and giving is the point. Select a branch.</p>
     </div>
@@ -439,7 +491,7 @@ footer ul{margin:8px 0 0;padding-left:18px}
 <section class="chapter" id="receive">
   <div class="wrap">
     <div class="chap-head">
-      <div class="eyebrow">Chapter 6 · Faith and patience receive the promise (Heb 6:12)</div>
+      <div class="eyebrow">Chapter 7 · Faith and patience receive the promise (Heb 6:12)</div>
       <h2>How the teaching says you receive</h2>
       <p class="lede">The sermons and books describe the same loop for healing and for provision. Trace it, including the branch most people skip: what to do while the symptom or the lack is still there.</p>
     </div>
@@ -452,7 +504,7 @@ footer ul{margin:8px 0 0;padding-left:18px}
 <section class="chapter" id="data">
   <div class="wrap">
     <div class="chap-head">
-      <div class="eyebrow">Chapter 7 · What 237,000 words actually emphasize</div>
+      <div class="eyebrow">Chapter 8 · What 237,000 words actually emphasize</div>
       <h2>The sources, counted</h2>
       <p class="lede">Every PDF in the repository and every sermon transcript was scanned. Verse counts match written references such as “Mark 11:23”. <i>Managing God's Mutual Funds</i> is the same book as <i>Blessed to Be a Blessing</i> under an earlier title, so it is left out of the totals.</p>
     </div>
@@ -469,8 +521,8 @@ footer ul{margin:8px 0 0;padding-left:18px}
 <section class="chapter" id="objections">
   <div class="wrap">
     <div class="chap-head">
-      <div class="eyebrow">Chapter 8 · Arguments, strawmen and answers</div>
-      <h2>Twenty-five objections, answered and weighed</h2>
+      <div class="eyebrow">Chapter 9 · Arguments, strawmen and answers</div>
+      <h2>Twenty-seven objections, answered and weighed</h2>
       <p class="lede">Each card separates three things: the caricature that should be dropped, the answer the teaching itself gives with its texts, and the counter-texts a careful reader should weigh. A defense that skips the third column won't persuade anyone who has read the other side.</p>
     </div>
     <div class="ob-tools">
@@ -486,7 +538,7 @@ footer ul{margin:8px 0 0;padding-left:18px}
 <section class="chapter" id="practice">
   <div class="wrap">
     <div class="chap-head">
-      <div class="eyebrow">Chapter 9 · Speak THE BLESSING to see THE BLESSING</div>
+      <div class="eyebrow">Chapter 10 · Speak THE BLESSING to see THE BLESSING</div>
       <h2>Practice: build a confession, then test yourself</h2>
     </div>
     <div class="practice">
@@ -802,6 +854,7 @@ function drawCharts(){
   const w = Object.entries(STATS.words).filter(([k]) => !k.startsWith('Managing')).sort((a,b)=>b[1]-a[1]).map(([k,v]) => [k.replace(/ \(\d{4}\)/,''), v]);
   hbars('#cWords', w, '--oil');
   drawExchange(); drawMind(); drawFlow();
+  if (typeof openPart === 'function' && document.getElementById('sysPart') && document.getElementById('sysPart').innerHTML) openPart(curPart);
   if (typeof openLesson === 'function' && document.getElementById('stage') && document.getElementById('stage').innerHTML) openLesson(curLesson, false);
 }
 
@@ -832,6 +885,8 @@ const OB = [
  ['theology','“This ignores the cross-bearing life and suffering.”','Faith teachers say Christians never suffer.','The teaching separates persecution for the Word, which Jesus promised (Mark 4:17; 2 Tim 3:12), from the curse of sickness and poverty, which He bore. You take up your cross; you don’t take up the curse.','Paul learned “both to abound and to suffer need” (Phil 4:11–12), and Romans 8:17–18 ties glory to suffering with Christ. A gospel with only the abounding half is incomplete.'],
  ['prosperity','“‘No toil’ sounds like laziness.”','The blessing means you never have to work.','Proverbs 10:22’s “no sorrow” uses the same Hebrew root as the toil curse of Genesis 3:17 (ʿetseb / ʿitstsābôn), so the blessing reverses painful striving, not work itself. Deut 28:8 blesses “all that thou settest thine hand unto”, which assumes your hand is set to something.','Scripture still commands diligence: “the hand of the diligent maketh rich” (Prov 10:4) and “if any would not work, neither should he eat” (2 Thess 3:10). Rest in the blessing and hard work are meant to go together.'],
  ['faith','“Testimonies are cherry-picked anecdotes.”','The teaching rests on stories.','The sermons put Scripture first and testimony second: a healed child in “THE BLESSING Gives You Authority Over the Curse,” the Copelands’ own debt story in Laws of Prosperity. Testimony illustrates the Word; it doesn’t establish it (Rev 12:11).','Stories of success are retold and stories of failure are not, a known survivorship bias. Judge the doctrine by Scripture read in context, and treat testimonies as encouragement, not proof.'],
+ ['health','“The ‘Babylonian system’ talk is just anti-doctor.”','Faith teachers tell you to refuse treatment.','In the Omaha message Copeland says plainly, “I’m not against surgery,” and describes taking his physician’s advice to cancel a 30-hour flight. His target is fear-driven, default living: waiting for the crisis instead of obeying instructions such as “start walking and don’t stop.”','Some of the sermon’s health claims overreach. “98.9999% of chronic diseases are self-inflicted” and “heart trouble is not hereditary” conflict with the evidence: family history is a well-measured risk factor. Take the call to discipline seriously without adopting the statistics.'],
+ ['theology','“God says ‘I will smite thee’ in Deuteronomy 28. You can’t explain that away.”','The teaching edits the Bible to remove God’s judgment.','The 1998 message argues that Hebrew sometimes uses causative verb forms with a permissive sense, so “the LORD shall make the pestilence cleave unto thee” means God will have to allow it. Exodus 12:23 names “the destroyer,” and Jesus draws the line in John 10:10: the thief steals, kills and destroys; He gives life.','The permissive reading is an interpretive argument (E. W. Bullinger and others), not a settled rule of Hebrew grammar. The sermon also claims the KJV Old Testament came from the Greek Septuagint; it was translated from the Hebrew Masoretic text. The case is stronger when it rests on John 10:10 and Acts 10:38 than on the verb claim.'],
 ];
 (() => {
   const cats = [['all','All'],['prosperity','Prosperity'],['health','Health'],['faith','Faith & words'],['theology','Theology']];
@@ -1287,6 +1342,314 @@ function drawSeriesMap(){
 }
 openLesson(0, false);
 
+/* ---------- TWO SYSTEMS: seven-part study ---------- */
+const OMAHA = 'https://www.youtube.com/watch?v=4V51SKkDNcc', ABUND = 'https://www.youtube.com/watch?v=PWW_y_AmH-k';
+const src = (u, l) => `<a href="${u}" target="_blank" rel="noopener">${l}</a>`;
+const chk = h => `<div class="check"><b>Check it yourself</b>${h}</div>`;
+const kv = (t, r) => `<p class="keyverse">“${t}”<span class="ref">${r} KJV</span></p>`;
+const pts = a => `<ol class="pts">${a.map(x => `<li><span>${x}</span></li>`).join('')}</ol>`;
+
+const PARTS = [
+ { k:'Two systems', build(box){
+  box.innerHTML = `<div class="part-head"><div class="eyebrow">Part 1 · ${src(OMAHA,'Omaha 2022')}</div><h3>Babel was built with brick. Abraham was blessed to bless.</h3>
+    <p class="sub lede">Genesis 11 and Galatians 3:8 describe two ways of running a world. One makes a name for itself and ends in confusion; the other blesses every nation through one man’s faith.</p></div>
+   ${kv('And the scripture, foreseeing that God would justify the heathen through faith, preached before the gospel unto Abraham, saying, In thee shall all nations be blessed.','Galatians 3:8')}
+   <div class="two"><div class="card"><div class="vtitle">Genesis 11 vs Galatians 3 · watch both build</div><svg id="towers" viewBox="0 0 480 300" role="img" aria-label="Left, a brick tower rises and its words scramble into confusion. Right, blessing flows from Abraham to the nations."></svg><div class="ctrl"><button class="btn" type="button" id="rebuild">Build again</button></div></div>
+    <div class="card">${pts(['“Let us make brick… let us make us a name” (Gen 11:3–4). Copeland notices God’s people build with stone and wood; Babel built with uniform, man-made brick.',
+      'The confusion was not suddenly speaking Spanish, he says, or they would have just learned the language. They stopped understanding each other: “What’s the matter with you? I’m getting out of here.” It is “a strife system, based on fear.”',
+      'Revelation 18 shows where it ends: a system of commerce whose cargo list runs from gold and fine flour to “slaves, and souls of men” (18:13), and which falls “in one hour.” “Come out of her, my people.”',
+      'James 3:16 names it: “where envying and strife is, there is confusion and every evil work.” The Greek <i>akatastasia</i> means disorder, but the sermon hears Babel in it.',
+      'The other system runs on love and the blessing of the Lord, which “maketh rich, and he addeth no sorrow with it” (Prov 10:22).'])}</div></div>
+   <div class="card"><div class="vtitle">The two systems side by side · tap a row</div><div class="mtx-wrap"><table class="matrix" id="mtx"><thead><tr><th>Area</th><th>Babylon</th><th>THE BLESSING</th></tr></thead><tbody></tbody></table></div><div class="cap" id="mtxCap"></div></div>
+   <div class="two"><div class="card"><div class="vtitle">James 3:4 · a very small helm</div><svg id="ship" viewBox="0 0 440 230" role="img" aria-label="A ship turns as the small helm turns"></svg><input type="range" id="helm" min="-40" max="40" value="18" aria-label="Turn the helm"><div class="cap">“Behold also the ships, which though they be so great… yet are they turned about with a very small helm… Even so the tongue is a little member.” Turn the helm and watch the course change.</div></div>
+    <div class="card"><div class="vtitle">James 3:5 · kindling</div><canvas id="kindle" width="880" height="420" aria-label="A small spark grows into a fire as words are added"></canvas><div class="ctrl"><button class="btn" type="button" data-w="fear">“We’ll never get ahead.”</button><button class="btn" type="button" data-w="fear">“Everything I touch is cursed.”</button><button class="btn" type="button" data-w="life">“God is good, His mercy endures forever.”</button></div><div class="cap" id="kcap">“A country boy learns how to build a fire. You start with something very small.” Add words and watch which fire grows.</div></div></div>
+   <div class="two"><div class="card"><div class="vtitle">James 3:15–17 · two kinds of wisdom</div><svg id="wisdom" viewBox="0 0 440 300" role="img" aria-label="Eight qualities of wisdom from above around a centre, four marks of earthly wisdom below"></svg></div>
+    <div class="card"><div class="vtitle">2 Chronicles 20 · strife turns on itself</div>${pts(['A huge army marched on Jehoshaphat. The prophet gave exact directions: “the battle is not yours, but God’s.”','The people decided (the sermon stresses it was their decision) to put singers in front of the army: “Praise the LORD; for his mercy endureth for ever.”','“When they began to sing and to praise, the LORD set ambushments” and the enemy armies turned on each other until none escaped.','It took three days to gather the spoil (20:25). “Running over everybody else: that’s the Babylonian system in operation,” and it destroyed itself.'])}</div></div>
+   ${chk('Genesis 11:3 does contrast brick with stone. Copeland’s line that “98.9999% of all chronic diseases are self-inflicted” and that “heart trouble is not hereditary” goes beyond the evidence: lifestyle drives much chronic disease, but family history and genes are real, measured risk factors for heart disease. His own point stands that obeying a health instruction (“start walking and don’t stop”) would have helped him.')}`;
+  // towers
+  const s = box.querySelector('#towers'); let T0 = 0, now = 0;
+  const phrase = 'LET US MAKE US A NAME'; const scr = w => w.split('').sort(() => Math.random() - .5).join('');
+  let scrambled = phrase;
+  const nations = Array.from({length:12}, (_, i) => -Math.PI*0.95 + i * (Math.PI*0.9/11));
+  const draw = t => { now = t; const e = reduce ? 30 : t - T0; s.innerHTML = '';
+    s.append(mk('line',{x1:240,y1:20,x2:240,y2:290,stroke:col('--line'),'stroke-dasharray':'4 6'}));
+    s.append(mk('text',{x:110,y:22,'text-anchor':'middle','font-size':11,'font-family':'IBM Plex Mono, monospace',fill:col('--curse')},'BABEL · GEN 11'));
+    s.append(mk('text',{x:360,y:22,'text-anchor':'middle','font-size':11,'font-family':'IBM Plex Mono, monospace',fill:col('--gold')},'BLESSING · GAL 3:8'));
+    const rows = Math.min(14, Math.floor(e*3));
+    for (let r = 0; r < rows; r++){ const w = 150 - r*8, y = 270 - r*14; for (let b = 0; b < Math.floor(w/22); b++){
+      const shake = e > 6 && !reduce ? Math.sin(t*20 + r + b) * Math.min(3, (e-6)) : 0;
+      s.append(mk('rect',{x:110 - w/2 + b*22 + shake, y, width:20, height:12, rx:2, fill:col('--curse'), opacity:.25 + .5*(r%2)})); } }
+    if (e > 5){ if (!reduce && Math.floor(t*4) % 3 === 0) scrambled = phrase.split(' ').map(scr).join(' ');
+      s.append(mk('text',{x:110,y:60,'text-anchor':'middle','font-size':12,'font-weight':700,fill:col('--curse'),'font-family':'IBM Plex Mono, monospace'}, e > 7 ? scrambled : phrase)); }
+    if (e > 7) s.append(mk('text',{x:110,y:80,'text-anchor':'middle','font-size':10.5,fill:col('--muted'),'font-family':'IBM Plex Mono, monospace'},'CONFUSION · GEN 11:9'));
+    const ax = 360, ay = 250;
+    s.append(mk('circle',{cx:ax,cy:ay,r:16,fill:col('--gold')})); s.append(mk('text',{x:ax,y:ay+34,'text-anchor':'middle','font-size':11,'font-weight':700,fill:col('--ink')},'Abraham'));
+    nations.forEach((a,i) => { const f = Math.max(0, Math.min(1, (e - .5 - i*.35))); const R = 170; const x2 = ax + R*Math.cos(a)*.62, y2 = ay + R*Math.sin(a);
+      if (f <= 0) return; s.append(mk('line',{x1:ax,y1:ay,x2:ax+(x2-ax)*f,y2:ay+(y2-ay)*f,stroke:col('--gold'),'stroke-width':2,opacity:.7}));
+      if (f >= 1){ s.append(mk('circle',{cx:x2,cy:y2,r:7 + (reduce?0:1.5*Math.sin(t*2+i)),fill:col('--gold-soft'),stroke:col('--gold')})); } });
+    if (e > 5) s.append(mk('text',{x:ax,y:60,'text-anchor':'middle','font-size':12,'font-weight':700,fill:col('--gold'),'font-family':'IBM Plex Mono, monospace'},'ALL NATIONS BLESSED'));
+  };
+  const stops = [reduce ? (draw(0), () => {}) : anim(draw)];
+  box.querySelector('#rebuild').onclick = () => { T0 = now; scrambled = phrase; if (reduce) draw(0); };
+  // matrix
+  const M = [['Foundation','Man-made brick, “let us make us a name” (Gen 11:4)','Covenant with God, “I will make thy name great” (Gen 12:2)','God offers the name Babel tried to build for itself.'],
+    ['Fuel','Fear: you hear it in people’s talk','Faith working by love (Gal 5:6)','“I was not going to use fear. I wasn’t going to talk fear.”'],
+    ['Relationships','Strife and confusion (James 3:16)','Wisdom from above: peaceable, gentle, easy to be entreated (3:17)','The confusion at Babel was relational: they stopped understanding each other.'],
+    ['Money','Commerce built on debt and “running over everybody else”','“Thou shalt lend unto many nations, and thou shalt not borrow” (Deut 28:12)','“Under the Abrahamic system, debt is a curse.”'],
+    ['Health','Wait for the crisis, then reach for the system','Decide early, obey instructions, stand on 1 Pet 2:24','After a ruptured disc he decided against surgery; he also cancelled a trip on his doctor’s advice.'],
+    ['Family','“As long as you’re under my roof…”','Father, then brother in Christ; never magnify their sin','The covenant knife given to his son John, now passed to his grandson.'],
+    ['Speech','Kindling for a fire you didn’t intend','A helm that steers the whole body (James 3:4)','“The tongue is where it starts.”'],
+    ['End','Falls “in one hour” (Rev 18:10)','“In thee shall all nations be blessed” (Gal 3:8)','“Come out of her, my people” (Rev 18:4).']];
+  const tb = box.querySelector('#mtx tbody'), mcap = box.querySelector('#mtxCap');
+  M.forEach((r,i) => { const tr = el('tr',{tabindex:0},`<td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td>`); const pick = () => { tb.querySelectorAll('tr').forEach(x => x.classList.remove('hl')); tr.classList.add('hl'); mcap.innerHTML = `<b>${r[0]}.</b> ${r[3]}`; };
+    tr.onclick = pick; tr.onkeydown = e => { if (e.key === 'Enter'){ pick(); } }; tb.append(tr); if (!i) pick(); });
+  // ship
+  const ship = box.querySelector('#ship'), helm = box.querySelector('#helm'); let heading = 0;
+  stops.push(anim(t => { const target = +helm.value * 1.4; heading += (target - heading) * (reduce ? 1 : .03); ship.innerHTML = '';
+    for (let i = 0; i < 6; i++) ship.append(mk('path',{d:`M0 ${40+i*34} Q 110 ${30+i*34+6*Math.sin(t+i)} 220 ${40+i*34} T 440 ${40+i*34}`,fill:'none',stroke:col('--sky-soft'),'stroke-width':2}));
+    const g = mk('g',{transform:`translate(240 120) rotate(${heading})`});
+    g.append(mk('path',{d:'M-120 0 L80 -32 L120 0 L80 32 Z',fill:col('--surface'),stroke:col('--ink'),'stroke-width':2}));
+    g.append(mk('rect',{x:-30,y:-14,width:60,height:28,rx:4,fill:col('--gold-soft'),stroke:col('--gold')}));
+    g.append(mk('rect',{x:-138,y:-4,width:18,height:8,rx:2,fill:col('--curse'),transform:`rotate(${-helm.value} -120 0)`}));
+    ship.append(g);
+    ship.append(mk('path',{d:`M240 120 L${240+150*Math.cos(heading*Math.PI/180)} ${120+150*Math.sin(heading*Math.PI/180)}`,stroke:col('--gold'),'stroke-width':2,'stroke-dasharray':'5 6','marker-end':''}));
+    ship.append(mk('text',{x:14,y:220,'font-size':10.5,'font-family':'IBM Plex Mono, monospace',fill:col('--muted')},`HELM ${helm.value}° → COURSE ${Math.round(heading)}°`)); }));
+  // kindling
+  const kc = box.querySelector('#kindle'), kx = kc.getContext('2d'); let fear = 1, life = 0; const P = [];
+  box.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { if (b.dataset.w === 'fear'){ fear = Math.min(8, fear + 2.5); box.querySelector('#kcap').innerHTML = `<b>${b.textContent}</b> Mark 11:23 works on him too: “listen to his mouth.” The curse fire grows.`; } else { life = Math.min(8, life + 3); fear = Math.max(0, fear - 3); box.querySelector('#kcap').innerHTML = '<b>Praise first.</b> In 2 Chronicles 20 this sentence went in front of the army. The strife fire dies and the other fire grows.'; } });
+  stops.push(anim(t => { kx.clearRect(0,0,880,420); fear = Math.max(.6, fear - .004); life = Math.max(0, life - .003);
+    const spawn = (x, n, c) => { for (let i = 0; i < n; i++) P.push({x: x + (Math.random()-.5)*40, y: 380, vx:(Math.random()-.5)*1.2, vy: -2 - Math.random()*3, l: 1, c}); };
+    if (!reduce){ spawn(260, Math.round(fear), 'curse'); spawn(620, Math.round(life), 'gold'); }
+    for (let i = P.length - 1; i >= 0; i--){ const p = P[i]; p.x += p.vx; p.y += p.vy; p.l -= .012; if (p.l <= 0){ P.splice(i,1); continue; }
+      kx.globalAlpha = p.l; kx.fillStyle = col(p.c === 'curse' ? '--curse' : '--gold'); kx.beginPath(); kx.arc(p.x, p.y, 10*p.l + 2, 0, 6.283); kx.fill(); }
+    kx.globalAlpha = 1; kx.fillStyle = col('--muted'); kx.font = '500 22px "IBM Plex Mono", monospace'; kx.textAlign = 'center';
+    kx.fillText('STRIFE · JAMES 3:6', 260, 410); kx.fillText('PRAISE · 2 CHRON 20:22', 620, 410); kx.textAlign = 'start'; }));
+  // wisdom
+  const w = box.querySelector('#wisdom'), Q = ['pure','peaceable','gentle','easy to be entreated','full of mercy','good fruits','without partiality','without hypocrisy'];
+  stops.push(anim(t => { w.innerHTML = ''; const cx = 220, cy = 120;
+    w.append(mk('circle',{cx,cy,r:40,fill:col('--gold')})); w.append(mk('text',{x:cx,y:cy-2,'text-anchor':'middle','font-size':11,'font-weight':700,fill:col('--bg')},'FROM')); w.append(mk('text',{x:cx,y:cy+12,'text-anchor':'middle','font-size':11,'font-weight':700,fill:col('--bg')},'ABOVE'));
+    Q.forEach((q,i) => { const a = -Math.PI/2 + i*Math.PI*2/Q.length + (reduce ? 0 : t*.08), x = cx + 100*Math.cos(a), y = cy + 82*Math.sin(a);
+      w.append(mk('line',{x1:cx,y1:cy,x2:x,y2:y,stroke:col('--gold'),opacity:.4})); w.append(mk('circle',{cx:x,cy:y,r:5,fill:col('--gold')}));
+      w.append(mk('text',{x:x + (Math.cos(a) >= 0 ? 9 : -9),y:y+4,'text-anchor':Math.cos(a) >= 0 ? 'start' : 'end','font-size':10.5,fill:col('--ink')},q)); });
+    ['envying','strife','confusion','every evil work'].forEach((q,i) => { const x = 40 + i*105; w.append(mk('rect',{x:x-6,y:248,width:100,height:30,rx:15,fill:col('--curse-soft')})); w.append(mk('text',{x:x+44,y:267,'text-anchor':'middle','font-size':11,fill:col('--curse'),'font-weight':600},q)); });
+    w.append(mk('text',{x:220,y:240,'text-anchor':'middle','font-size':10,'font-family':'IBM Plex Mono, monospace',fill:col('--muted')},'EARTHLY, SENSUAL, DEVILISH · 3:15–16')); }));
+  return () => stops.forEach(f => f());
+ }},
+ { k:'Covenant law', build(box){
+  box.innerHTML = `<div class="part-head"><div class="eyebrow">Part 2 · ${src(ABUND,'Covenant Abundance, 1998')}</div><h3>A promise between two people becomes law</h3>
+    <p class="sub lede">Two men alone in a jungle have no laws until one promises the other something. From that moment, breaking it is breaking the law, and everyone kin to either man is bound by it too.</p></div>
+   ${kv('Thy throne, O God, is for ever and ever: a sceptre of righteousness is the sceptre of thy kingdom.','Hebrews 1:8')}
+   <div class="two"><div class="card"><div class="vtitle">How covenant creates law · flowchart</div><svg id="covFlow" viewBox="0 0 460 330" role="img" aria-label="Flowchart: promise, law, heirs bound, blessing for keeping, curse for breaking, token"></svg><div class="cap" id="covCap"></div></div>
+    <div class="card"><div class="vtitle">The explorer and the king · step through it</div><svg id="staff" viewBox="0 0 440 250" role="img" aria-label="A goat is exchanged for a staff; later people bow to the staff"></svg><div class="ctrl"><button class="btn" type="button" id="stBack">← Back</button><button class="btn" type="button" id="stNext">Next →</button></div><div class="cap" id="stCap"></div></div></div>
+   <div class="card">${pts(['The written law came later “because of transgressions” (Gal 3:19): Abraham’s seed forgot what to keep, so God had Moses write it down.',
+      'Covenant law has consequences, so it carries responsibility. The curse is not something God has to go and put on someone: “the curse is already there, and you get out there and lay down in it, it’ll get all over you.”',
+      'Job had a covenant hedge (Job 1:10) that protected his life, wealth and health. “Don’t try to apply either the Abrahamic covenant or the new covenant to Job. You don’t know what all his covenant had in it.”',
+      'Believers have “had the scepter of righteousness pointed at us,” as Esther did before the king (Esther 5:2). “Our word counts in the court of the King.”',
+      'Under the old covenant you stood under a canopy and called on a prophet, priest or king. Now “you’re a king and a priest,” with the name, the blood and the anointing that abides in you (1 John 2:27).'])}</div>
+   ${chk('Most tellings of the goat-for-staff covenant, going back to H. Clay Trumbull’s <i>The Blood Covenant</i> (1885), attribute African blood-brotherhood treaties to Henry Morton Stanley; the sermon names Livingstone. The lesson the story illustrates, that a covenant token carries the other party’s authority, does not depend on which explorer it was.')}`;
+  const F = [['Promise','Gen 17:7',155,10],['Becomes law','a broken promise = crime',155,70],['Heirs bound','to thee and thy seed',155,130],['Keep it','blessing overtakes',10,200],['Break it','curse overtakes',300,200],['Token','staff · rainbow · blood',155,270]];
+  const fs = box.querySelector('#covFlow'), cc = box.querySelector('#covCap');
+  const NOTES = ['Genesis 17:7. God offers Abram a covenant: “to be a God unto thee, and to thy seed after thee.”','The jungle illustration: nothing is against the law until there is a promise; then breaking it is.','Galatians 3:29: “If ye be Christ’s, then are ye Abraham’s seed, and heirs according to the promise.”','Deuteronomy 28:2. Stay “under this canopy” and the blessings come on you and overtake you.','Deuteronomy 28:15. Walk out from under the canopy and the curse already in the earth overtakes you.','Every covenant has a sign: the rainbow (Gen 9:13), the staff, the scepter of righteousness (Heb 1:8), the blood of Jesus.'];
+  let sel = 0;
+  const stop1 = anim(t => { fs.innerHTML = ''; const c = i => [F[i][2]+75, F[i][3]+22];
+    [[0,1],[1,2],[2,3],[2,4],[3,5],[4,5]].forEach(([a,b]) => { const [x1,y1] = c(a), [x2,y2] = c(b); fs.append(mk('line',{x1,y1:y1+20,x2,y2:y2-20,stroke:col(b===4?'--curse':'--gold'),'stroke-width':2,'stroke-dasharray':'6 6','stroke-dashoffset':reduce?0:-t*20})); });
+    F.forEach(([a,b,x,y],i) => { const g = mk('g',{tabindex:0,role:'button','aria-label':a,style:'cursor:pointer'}); const on = i === sel;
+      g.append(mk('rect',{x,y,width:150,height:44,rx:10,fill:on?col(i===4?'--curse':'--gold'):col('--surface'),stroke:col(i===4?'--curse':'--gold'),'stroke-width':2}));
+      g.append(mk('text',{x:x+75,y:y+19,'text-anchor':'middle','font-size':12.5,'font-weight':700,fill:on?col('--bg'):col('--ink')},a));
+      g.append(mk('text',{x:x+75,y:y+34,'text-anchor':'middle','font-size':9.5,'font-family':'IBM Plex Mono, monospace',fill:on?col('--bg'):col('--muted')},b));
+      const pick = () => { sel = i; cc.innerHTML = `<b>${a}.</b> ${NOTES[i]}`; }; g.onclick = pick; g.onkeydown = e => { if (e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(); } }; fs.append(g); }); });
+  cc.innerHTML = `<b>Promise.</b> ${NOTES[0]}`;
+  const ST = ['The explorer can reach the border towns but no further inland. An African guide educated in England tells him: “You don’t know anything about covenant.”','He cuts a blood covenant with a powerful king. Each side has a “second” who stands in for them, and they exchange gifts.','The king demands his best: the goat whose milk he lives on for a bad stomach. He receives a wire-wrapped staff and thinks he has been cheated.','The king’s man pronounces every curse he can think of: snakebite, scorpions, disease. “That’s the curse, if you break this friendship.”','Walking inland with the staff, people fall on their faces and pile gifts at his feet. The staff is the king’s covenant staff, and everyone recognises it.'];
+  const ss = box.querySelector('#staff'); let step = 0;
+  const drawStaff = () => { ss.innerHTML = '';
+    const person = (x, lab, c) => { ss.append(mk('circle',{cx:x,cy:110,r:16,fill:col(c)})); ss.append(mk('rect',{x:x-14,y:128,width:28,height:56,rx:10,fill:col(c)})); ss.append(mk('text',{x,y:205,'text-anchor':'middle','font-size':11,'font-weight':700,fill:col('--ink')},lab)); };
+    person(90,'Explorer','--sky'); person(350,'King','--gold');
+    if (step >= 1) ss.append(mk('path',{d:'M110 150 Q 220 90 330 150',fill:'none',stroke:col('--curse'),'stroke-width':3,'stroke-dasharray':'4 5'}));
+    const gx = step >= 2 ? 300 : 140; ss.append(mk('ellipse',{cx:gx,cy:228,rx:20,ry:10,fill:col('--muted'),style:'transition:all .8s'})); ss.append(mk('text',{x:gx,y:248,'text-anchor':'middle','font-size':10,fill:col('--muted')},'goat'));
+    const sx = step >= 2 ? 120 : 380; ss.append(mk('rect',{x:sx,y:60,width:6,height:120,rx:3,fill:col('--gold')})); ss.append(mk('text',{x:sx+3,y:52,'text-anchor':'middle','font-size':10,fill:col('--gold')},'staff'));
+    if (step === 3) ['snakebite!','scorpions!','disease!'].forEach((c,i) => ss.append(mk('text',{x:220,y:40+i*22,'text-anchor':'middle','font-size':13,'font-weight':700,fill:col('--curse')},c)));
+    if (step >= 4) for (let i = 0; i < 5; i++) ss.append(mk('ellipse',{cx:200+i*30,cy:196,rx:12,ry:6,fill:col('--ink'),opacity:.5}));
+    box.querySelector('#stCap').innerHTML = `<b>${step+1} / 5.</b> ${ST[step]}`; };
+  box.querySelector('#stNext').onclick = () => { step = Math.min(4, step+1); drawStaff(); }; box.querySelector('#stBack').onclick = () => { step = Math.max(0, step-1); drawStaff(); }; drawStaff();
+  return stop1;
+ }},
+ { k:'Abundance', build(box){
+  box.innerHTML = `<div class="part-head"><div class="eyebrow">Part 3 · ${src(ABUND,'Covenant Abundance, 1998')}</div><h3>“You ain’t seen abundance yet.”</h3>
+    <p class="sub lede">God promised Abraham descendants like the stars and the sand (Gen 22:17). The sermon’s point: you can’t earn the abundance God means, because nobody is smart or talented enough. Elvis Presley’s fortune is “chump change.” Scroll the scale.</p></div>
+   ${kv('Because thou servedst not the LORD thy God with joyfulness, and with gladness of heart, for the abundance of all things.','Deuteronomy 28:47')}
+   <div class="card"><div class="vtitle">The abundance scale · powers of ten (log scale)</div><svg id="ladder" viewBox="0 0 900 420" role="img" aria-label="Logarithmic bar chart from one dollar to a googol"></svg><div class="cap" id="ladCap"></div></div>
+   <div class="two"><div class="card"><div class="vtitle">Deuteronomy 28:3–13 · what the blessing covers</div><svg id="deut" viewBox="0 0 440 300" role="img" aria-label="Donut chart of the twenty-two blessings in Deuteronomy 28 by area of life"></svg><div class="cap" id="dcap"></div></div>
+    <div class="card">${pts(['The sermon’s key verse is Deuteronomy 28:47 (he reads it as verse 46). The curse came on sincere, church-going people “because thou servedst not the LORD… with gladness of heart for the abundance of all things.”',
+      '“We had a doctrine crammed down our throat that said we weren’t supposed to have anything.” So nobody thanked God for abundance, nobody sought first His way of doing things (Matt 6:33), and “we got sick, broke down, just like everybody else.”',
+      'Count Deuteronomy 28:3–13 yourself, as the donut does: most of the blessings are economic. “He has said but one thing about your body… He’s been talking about your money this whole time. So it is not a side issue.”',
+      '1 John 2:16 defines the world as “the lust of the flesh, the lust of the eyes, and the pride of life,” not things. God “giveth us richly all things to enjoy” (1 Tim 6:17).',
+      'Same sin, both sides: “One fellow says if I drove a new Mercedes it’d put me over. Another says if I drove a ’39 Chevrolet they’d think I’m humble.” Both are about what people think.'])}</div></div>
+   ${chk('The sermon estimates the wealth in the earth at “35 to 40 zeros” and calls a googol something nobody can say. Measured figures are far smaller: world household wealth is about $454 trillion, a 15-digit number (UBS Global Wealth Report 2023). A googol is 10<sup>100</sup>, a 1 with 100 zeros. Galaxy counts range from a few hundred billion to about 2 trillion depending on the study. The chart uses published estimates and shows them on a log scale.')}`;
+  const L = [['$1','A dollar',0,'Where everyone starts counting.'],['$192,900','Median US household net worth',5.29,'Federal Reserve Survey of Consumer Finances, 2022.'],['~$4 × 10¹¹','Largest personal fortunes today',11.6,'The richest individuals hold hundreds of billions of dollars.'],['~$454 trillion','All household wealth on earth',14.66,'UBS Global Wealth Report 2023. The sermon’s guess was 35–40 zeros.'],['100–400 billion','Stars in our galaxy',11.6,'“Go try to count the stars” (Gen 15:5).'],['~2 trillion','Galaxies in the observable universe',12.3,'Upper estimate (Conselice et al., 2016); the sermon said 400 billion.'],['~7.5 × 10¹⁸','Grains of sand on earth',18.9,'“As the sand which is upon the sea shore” (Gen 22:17).'],['~10²²–10²⁴','Stars in the observable universe',23,'“God planned on populating that whole thing… and never dip into His reserves.”'],['~10⁸⁰','Atoms in the observable universe',80,'Every atom of the universe still doesn’t reach the next bar.'],['10¹⁰⁰','A googol',100,'The sermon’s “gooal”: “Can’t anybody pronounce what God’s worth. And I’m His joint heir.”']];
+  const s = box.querySelector('#ladder'), cap = box.querySelector('#ladCap'); let sel = 9;
+  const stop = anim(t => { s.innerHTML = ''; const x0 = 300, W = 530, grow = reduce ? 1 : Math.min(1, t/2.5);
+    [0,25,50,75,100].forEach(e => { const x = x0 + W*e/100; s.append(mk('line',{x1:x,y1:10,x2:x,y2:395,stroke:col('--line')})); s.append(mk('text',{x,y:412,'text-anchor':'middle','font-size':11,'font-family':'IBM Plex Mono, monospace',fill:col('--muted')},`10^${e}`)); });
+    L.forEach(([v,lab,e,n],i) => { const y = 14 + i*38, on = i === sel, w = Math.max(3, W*e/100*Math.min(1, grow*1.2 - i*.05 > 0 ? grow : 0));
+      const g = mk('g',{tabindex:0,role:'button','aria-label':`${lab}: ${v}`,style:'cursor:pointer'});
+      g.append(mk('text',{x:x0-10,y:y+15,'text-anchor':'end','font-size':12.5,'font-weight':on?700:500,fill:col(on?'--ink':'--muted')},lab));
+      g.append(mk('rect',{x:x0,y:y+2,width:w,height:20,rx:4,fill:col(i<4?'--gold':i<8?'--sky':'--oil'),opacity:on?1:.7}));
+      g.append(mk('text',{x:x0+w+6,y:y+16,'font-size':11,'font-family':'IBM Plex Mono, monospace',fill:col('--ink')},v));
+      const pick = () => { sel = i; cap.innerHTML = `<b>${lab}: ${v}.</b> ${n}`; }; g.onclick = pick; g.onkeydown = e2 => { if (e2.key==='Enter'||e2.key===' '){ e2.preventDefault(); pick(); } }; s.append(g); }); });
+  cap.innerHTML = `<b>${L[9][1]}: ${L[9][0]}.</b> ${L[9][3]}`;
+  const D = [['Work & wealth',13,'--gold','field, ground, cattle, kine, flocks, basket, store, storehouses, work of your hand, plenteous goods, rain, lend and not borrow'],['Place & movement',3,'--sky','in the city, coming in, going out'],['Standing',3,'--oil','a holy people, all people see you are called by His name, head and not the tail'],['Family & body',2,'--curse','fruit of your body (28:4, 28:11)'],['Protection',1,'--muted','enemies flee seven ways (28:7)']];
+  const ds = box.querySelector('#deut'), dc = box.querySelector('#dcap'); const tot = D.reduce((a,b) => a + b[1], 0); let a0 = -Math.PI/2;
+  D.forEach(([n,c,k,list]) => { const a1 = a0 + c/tot*Math.PI*2, R = 110, r = 62, cx = 150, cy = 150, big = a1 - a0 > Math.PI ? 1 : 0;
+    const p = `M${cx+R*Math.cos(a0)} ${cy+R*Math.sin(a0)} A${R} ${R} 0 ${big} 1 ${cx+R*Math.cos(a1)} ${cy+R*Math.sin(a1)} L${cx+r*Math.cos(a1)} ${cy+r*Math.sin(a1)} A${r} ${r} 0 ${big} 0 ${cx+r*Math.cos(a0)} ${cy+r*Math.sin(a0)} Z`;
+    const g = mk('path',{d:p,fill:col(k),stroke:col('--surface'),'stroke-width':2,tabindex:0,role:'button','aria-label':`${n}: ${c}`,style:'cursor:pointer;transition:transform .3s;transform-origin:150px 150px'});
+    g.onclick = () => dc.innerHTML = `<b>${n}: ${c} of ${tot}.</b> ${list}.`; ds.append(g); a0 = a1; });
+  ds.append(mk('text',{x:150,y:146,'text-anchor':'middle','font-size':26,'font-family':'Marcellus, serif',fill:col('--ink')},'22'));
+  ds.append(mk('text',{x:150,y:166,'text-anchor':'middle','font-size':10,'font-family':'IBM Plex Mono, monospace',fill:col('--muted')},'BLESSINGS'));
+  D.forEach(([n,c,k],i) => { ds.append(mk('rect',{x:285,y:70+i*30,width:14,height:14,rx:3,fill:col(k)})); ds.append(mk('text',{x:306,y:82+i*30,'font-size':12,fill:col('--ink')},`${n} · ${c}`)); });
+  dc.innerHTML = `<b>Work & wealth: 13 of 22.</b> ${D[0][3]}. Tap a slice.`;
+  return stop;
+ }},
+ { k:'Same anointing', build(box){
+  box.innerHTML = `<div class="part-head"><div class="eyebrow">Part 4 · ${src(ABUND,'Covenant Abundance, 1998')}</div><h3>One anointing heals the body and the bank account</h3>
+    <p class="sub lede">The church split the anointing into compartments: salvation is the gospel, healing is a side issue, money is worldly. The sermon puts them back together: one curse, one blood, one burden-removing, yoke-destroying power.</p></div>
+   ${kv('And it shall come to pass in that day, that his burden shall be taken away from off thy shoulder, and his yoke from off thy neck, and the yoke shall be destroyed because of the anointing.','Isaiah 10:27')}
+   <div class="two"><div class="card"><div class="vtitle">One anointing, every yoke · tap a yoke</div><svg id="hub" viewBox="0 0 440 340" role="img" aria-label="Hub diagram: the anointing at the centre breaks six yokes"></svg><div class="cap" id="hubCap"></div></div>
+    <div class="card"><div class="vtitle">Poverty and prosperity, as the sermon defines them</div><p class="keyverse" style="font-size:1rem"><b>Poverty</b>: lack in spirit, soul, body, finances, family or society, in any realm of life, brought about by the curse that came by sin.</p><p class="keyverse" style="font-size:1rem;border-color:var(--oil)"><b>Prosperity</b>: the God-given ability, in the Name, the blood and the Word, by the anointing, to overcome any lack.</p>
+     ${pts(['“A sick man is a poor man. He may have a bunch of money in the bank, but if he’s sick, he’s impoverished in his body.”','Luke 4:18 puts the poor first: “he hath anointed me to preach the gospel to the poor.” Acts 10:38 calls the sick “oppressed of the devil.” Same oppression, same anointing.','“Which is easier to say, Thy sins be forgiven; or to say, Arise, and walk?” (Matt 9:5). Forgiveness and healing came from the same authority.','“To prosper means to excel in something desirable.” How can that be bad? “Desire the wrong stuff. There’s a label on that in the Bible: a fool.”'])}</div></div>
+   <div class="card"><div class="vtitle">The healing revival and the money · a timeline</div><svg id="rev" viewBox="0 0 900 200" role="img" aria-label="Timeline from the 1948 healing revival to the financial teaching"></svg><div class="cap" id="revCap"></div></div>
+   ${chk('The sermon names William Branham, Oral Roberts, Jack Coe, A. A. Allen and David Nunn as healing evangelists from 1947 to 1950, which matches historians of the period (David Edwin Harrell, <i>All Things Are Possible</i>, 1975). Harrell also documents how money and lavish living damaged several of those ministries, which is the sermon’s own warning: “some violated money and lost their healing anointing.”')}`;
+  const Y = [['Sin','Born again','Eph 2:12–13 · “but now”'],['Sickness','Healing','Acts 10:38'],['Poverty','Abundance','Luke 4:18'],['Childbirth pain','Joy in the Lord','Deut 28:4 · fruit of the body'],['Addiction','Freedom','“drug, pornography, poverty yoke”'],['Fear','Love','1 John 4:18']];
+  const h = box.querySelector('#hub'), hc = box.querySelector('#hubCap'); const broken = new Set();
+  const stop = anim(t => { h.innerHTML = ''; const cx = 220, cy = 170;
+    const pulse = reduce ? 0 : 6*Math.sin(t*2);
+    h.append(mk('circle',{cx,cy,r:56+pulse,fill:col('--gold'),opacity:.18})); h.append(mk('circle',{cx,cy,r:48,fill:col('--gold')}));
+    h.append(mk('text',{x:cx,y:cy-2,'text-anchor':'middle','font-size':12,'font-weight':700,fill:col('--bg')},'THE')); h.append(mk('text',{x:cx,y:cy+13,'text-anchor':'middle','font-size':12,'font-weight':700,fill:col('--bg')},'ANOINTING'));
+    Y.forEach(([a,b,r],i) => { const ang = -Math.PI/2 + i*Math.PI*2/Y.length, x = cx + 140*Math.cos(ang), y = cy + 128*Math.sin(ang), on = broken.has(i);
+      h.append(mk('line',{x1:cx+50*Math.cos(ang),y1:cy+50*Math.sin(ang),x2:x,y2:y,stroke:col(on?'--gold':'--line'),'stroke-width':on?3:2,'stroke-dasharray':'5 5','stroke-dashoffset':reduce?0:-t*18}));
+      const g = mk('g',{tabindex:0,role:'button','aria-label':`Break the yoke of ${a}`,style:'cursor:pointer'});
+      g.append(mk('rect',{x:x-54,y:y-20,width:108,height:40,rx:10,fill:col(on?'--gold-soft':'--curse-soft'),stroke:col(on?'--gold':'--curse')}));
+      g.append(mk('text',{x,y:y-2,'text-anchor':'middle','font-size':11.5,'font-weight':700,fill:col(on?'--gold':'--curse')},on ? b : a));
+      g.append(mk('text',{x,y:y+12,'text-anchor':'middle','font-size':9,'font-family':'IBM Plex Mono, monospace',fill:col('--muted')},on ? 'YOKE DESTROYED' : 'YOKE'));
+      const pick = () => { broken.has(i) ? broken.delete(i) : broken.add(i); hc.innerHTML = `<b>${a} → ${b}.</b> ${r}. “You can’t get rid of a yoke without the anointing.”`; };
+      g.onclick = pick; g.onkeydown = e => { if (e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(); } }; h.append(g); }); });
+  hc.innerHTML = 'Tap each yoke. The same power breaks every one.';
+  const E = [[1947,'Healing revival begins','Branham, Roberts, Coe, Allen and Nunn launch healing campaigns. Churches call healing “a side issue.”'],[1950,'Money follows the anointing','“Did you notice when they started preaching that message under that anointing, money started coming to them?”'],[1955,'Some mishandle it','“There were some that violated money and lost their healing anointing,” proof that it was one anointing.'],[1962,'The Copelands born again','Kenneth and Gloria are saved and filled with the Spirit in early 1963.'],[1967,'Debt-free, then teaching it','Copeland begins learning the laws of prosperity; others in the faith movement call finances “a side issue” too.'],[1998,'“Our time has come”','The sermon: “This is the last stronghold, the love of money,” and the root is being dug up.']];
+  const rv = box.querySelector('#rev'), rc = box.querySelector('#revCap'); const X = y => 60 + (y-1945)*14.5;
+  rv.append(mk('line',{x1:40,y1:100,x2:880,y2:100,stroke:col('--line'),'stroke-width':3}));
+  E.forEach(([y,t,d],i) => { const g = mk('g',{tabindex:0,role:'button','aria-label':`${y}: ${t}`,style:'cursor:pointer'}); const up = i%2===0;
+    g.append(mk('circle',{cx:X(y),cy:100,r:9,fill:col('--gold')})); g.append(mk('line',{x1:X(y),y1:100,x2:X(y),y2:up?55:145,stroke:col('--gold')}));
+    g.append(mk('text',{x:X(y),y:up?40:168,'text-anchor':'middle','font-size':12,'font-weight':700,fill:col('--ink')},t)); g.append(mk('text',{x:X(y),y:up?24:184,'text-anchor':'middle','font-size':10.5,'font-family':'IBM Plex Mono, monospace',fill:col('--muted')},y));
+    g.onclick = () => rc.innerHTML = `<b>${y}. ${t}.</b> ${d}`; rv.append(g); });
+  rc.innerHTML = `<b>${E[0][0]}. ${E[0][1]}.</b> ${E[0][2]}`;
+  return stop;
+ }},
+ { k:'Hundredfold both ways', build(box){
+  box.innerHTML = `<div class="part-head"><div class="eyebrow">Part 5 · ${src(ABUND,'Covenant Abundance, 1998')}</div><h3>The hundredfold works on the side of the curse too</h3>
+    <p class="sub lede">“The devil keeps records just the same as God.” Seed time and harvest is a law, and it does not care which side you sow on.</p></div>
+   ${kv('Be not deceived; God is not mocked: for whatsoever a man soweth, that shall he also reap.','Galatians 6:7')}
+   <div class="two"><div class="card"><div class="vtitle">The mechanic’s ledger · choose how he sows</div><svg id="ledger" viewBox="0 0 440 280" role="img" aria-label="Two ledgers: what was sown and what was reaped, multiplied by one hundred"></svg><div class="ctrl"><button class="btn" type="button" data-s="cheat" aria-pressed="true">Charge for plugs he only cleaned</button><button class="btn" type="button" data-s="honest" aria-pressed="false">Charge honestly, give the $40</button></div><div class="cap" id="ledCap"></div></div>
+    <div class="card">${pts(['A customer asks for new spark plugs. The mechanic finds they only need cleaning and gapping, does that, and charges for eight new ones anyway: $40 he “made.”','“No, he hadn’t. He just lost $4,000.” Soon the compressor quits, a $4,000 bill, a hundred times the seed.','Listen to his mouth at home: “Everything I touch is just damned.” Mark 11:23 is working on him: “he shall have whatsoever he saith.”','He blames God, which is the meaning of taking the Name in vain: “He’s not the damner. He’s not the destroyer.” Saying “God made my baby sick” is the same mistake.','Philippians 4:17: “fruit that may abound to your account.” “That’s your account. You have a right to call on it. The devil will put that debt in your account and then demand it.”'])}</div></div>
+   <div class="card"><div class="vtitle">Deuteronomy 28:30 · “thou shalt build an house, and thou shalt not dwell therein”</div>${pts(['Watching a TV series on America’s great mansions, Copeland noticed how many railroad barons died about the time the house was finished. “It wasn’t because he built a big house. It’s because of the curse.”','Sarah Winchester, widow of the rifle maker, was told she would die when her house was finished, so she never stopped building: stairs to nowhere, rooms on rooms. “That’s a poor woman with money.”','Poverty in the sermon’s sense is not a bank balance. It is Deuteronomy 28:29: “thou shalt be only oppressed and spoiled evermore… You just get the vacuum cleaner paid off and the dishwasher quits.”'])}</div>
+   ${chk('Sarah Winchester lived to 82 (she died in 1922); the sermon says about a hundred. Her constant building is real, but the séance prophecy is a popular legend rather than a documented fact. Galatians 6:7–8 is about sowing to the flesh or to the Spirit; applying it to money is the sermon’s extension, though 2 Corinthians 9:6 makes the money application directly.')}`;
+  const s = box.querySelector('#ledger'), cap = box.querySelector('#ledCap'); let mode = 'cheat', t0 = 0, T = 0;
+  const C = { cheat:['–$40 honesty','+$40 “profit”','–$4,000 compressor','--curse','Sown in deceit. A hundredfold harvest on the curse side: one ruined compressor.'],
+              honest:['$40 given','$40 seed','+$4,000 harvest','--gold','Sown in honesty and generosity: the same law, counting toward “your account” (Phil 4:17).'] };
+  box.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { mode = b.dataset.s; t0 = T; box.querySelectorAll('[data-s]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  return anim(t => { T = t; const e = reduce ? 9 : t - t0, c = C[mode]; s.innerHTML = '';
+    s.append(mk('text',{x:100,y:24,'text-anchor':'middle','font-size':11,'font-family':'IBM Plex Mono, monospace',fill:col('--muted')},'SOWN'));
+    s.append(mk('text',{x:340,y:24,'text-anchor':'middle','font-size':11,'font-family':'IBM Plex Mono, monospace',fill:col('--muted')},'REAPED'));
+    s.append(mk('rect',{x:40,y:40,width:120,height:200,rx:12,fill:col('--surface-2')})); s.append(mk('rect',{x:280,y:40,width:120,height:200,rx:12,fill:col('--surface-2')}));
+    const seedH = 2; s.append(mk('rect',{x:60,y:220-seedH,width:80,height:seedH,fill:col(c[3])}));
+    s.append(mk('text',{x:100,y:205,'text-anchor':'middle','font-size':13,'font-weight':700,fill:col(c[3])},c[1]));
+    const f = Math.min(1, Math.max(0, (e - 1)/2.5)); s.append(mk('rect',{x:300,y:220-180*f,width:80,height:180*f,rx:4,fill:col(c[3]),opacity:.85}));
+    if (f > .2) s.append(mk('text',{x:340,y:215-180*f,'text-anchor':'middle','font-size':13,'font-weight':700,fill:col(c[3])},c[2]));
+    const px = 160 + Math.min(1, e/1)*120; s.append(mk('path',{d:`M160 130 L${px} 130`,stroke:col(c[3]),'stroke-width':3,'stroke-dasharray':'6 6','stroke-dashoffset':reduce?0:-t*24}));
+    s.append(mk('text',{x:220,y:118,'text-anchor':'middle','font-size':20,'font-family':'Marcellus, serif',fill:col('--ink')},'× 100'));
+    s.append(mk('text',{x:220,y:268,'text-anchor':'middle','font-size':10.5,'font-family':'IBM Plex Mono, monospace',fill:col('--muted')},'MARK 10:30 · GAL 6:7 · PHIL 4:17'));
+    cap.innerHTML = `<b>${mode === 'cheat' ? 'Deceit' : 'Honesty'}.</b> ${c[4]}`; });
+ }},
+ { k:'Covenant of peace', build(box){
+  box.innerHTML = `<div class="part-head"><div class="eyebrow">Part 6 · ${src(ABUND,'Covenant Abundance, 1998')}</div><h3>Isaiah 53, 54, 55: price paid, oath sworn, table set</h3>
+    <p class="sub lede">The sermon reads three chapters as one movement. Chapter 53 pays for it, 54 swears an oath as unbreakable as the rainbow, and 55 invites anyone to come and buy without money.</p></div>
+   ${kv('For as I have sworn that the waters of Noah should no more go over the earth, so have I sworn that I would not be wroth with thee, nor rebuke thee.','Isaiah 54:9')}
+   <div class="card"><div class="vtitle">Three chapters, one movement · tap a stage</div><svg id="isa" viewBox="0 0 900 260" role="img" aria-label="Isaiah 53, 54 and 55 as three connected stages with a rainbow over chapter 54"></svg><div class="cap" id="isaCap"></div></div>
+   <div class="two"><div class="card">${pts(['53:10: “He shall see his seed, he shall prolong his days, and the pleasure of the LORD shall prosper in his hand.” The seed is Christ and His joint heirs (Gal 3:16, 29).','53:12: “Therefore will I divide him a portion with the great, and he shall divide the spoil with the strong.” His joint heirs share the spoil.','54:2–3: “Enlarge the place of thy tent… lengthen thy cords… thy seed shall inherit the Gentiles, and make the desolate cities to be inhabited.” “We’re going to buy whole cities.”','54:10: “Neither shall the covenant of my peace be removed.” <i>Shalom</i> covers welfare and wholeness; the sermon reads it as wealth and prosperity.'])}</div>
+    <div class="card">${pts(['54:11–12: stones of fair colours, sapphire foundations, windows of agates, borders of pleasant stones. “There are no borders in heaven. That’s your property lines.”','54:14–17: far from oppression, fear and terror. “No weapon that is formed against thee shall prosper.” “Satan, you better not do nothing to me that causes me to need to be saved.”','54:16: “I have created the waster to destroy.” The sermon reads this as permissive, not causative: God created a being who was perfect when created, and He will deal with him.','55:1–3: “Come, buy wine and milk without money and without price… I will make an everlasting covenant with you, even the sure mercies of David,” the same covenant kindness David showed Mephibosheth (2 Sam 9).'])}</div></div>
+   ${chk('The sermon says the King James Old Testament was translated from the Greek Septuagint by men who did not know Hebrew. In fact the KJV translators worked from the Hebrew Masoretic text, and several were leading Hebraists. The “permissive verb” reading of Deut 28:21 and Isa 54:16 is an interpretive argument (found in E. W. Bullinger and others), not a settled rule of Hebrew grammar; most grammars treat these Hiphil verbs as causative.')}`;
+  const S = [['ISAIAH 53','The price','“Surely he hath borne our griefs, and carried our sorrows… with his stripes we are healed.” The curse defeated.','--curse'],['ISAIAH 54','The oath','Sworn like the waters of Noah: “my kindness shall not depart from thee, neither shall the covenant of my peace be removed.” Any “flood is coming, buy a place on my ark” prophecy fails the rainbow test.','--gold'],['ISAIAH 55','The table','“Ho, every one that thirsteth, come ye to the waters, and he that hath no money; come ye, buy, and eat.”','--oil']];
+  const s = box.querySelector('#isa'), cap = box.querySelector('#isaCap'); let sel = 1;
+  const RB = ['#C0392B','#E67E22','#F1C40F','#27AE60','#2980B9','#8E44AD'];
+  const stop = anim(t => { s.innerHTML = '';
+    S.forEach(([a,b,d,c],i) => { const x = 40 + i*290, on = i === sel; const g = mk('g',{tabindex:0,role:'button','aria-label':a,style:'cursor:pointer'});
+      g.append(mk('rect',{x,y:120,width:240,height:110,rx:14,fill:on?col(c):col('--surface'),stroke:col(c),'stroke-width':2}));
+      g.append(mk('text',{x:x+120,y:160,'text-anchor':'middle','font-size':12,'font-family':'IBM Plex Mono, monospace',fill:on?col('--bg'):col(c)},a));
+      g.append(mk('text',{x:x+120,y:194,'text-anchor':'middle','font-size':24,'font-family':'Marcellus, serif',fill:on?col('--bg'):col('--ink')},b));
+      const pick = () => { sel = i; cap.innerHTML = `<b>${a}: ${b}.</b> ${d}`; }; g.onclick = pick; g.onkeydown = e => { if (e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(); } }; s.append(g);
+      if (i < 2) s.append(mk('path',{d:`M${x+240} 175 L${x+290} 175`,stroke:col('--muted'),'stroke-width':2,'stroke-dasharray':'5 5','stroke-dashoffset':reduce?0:-t*20})); });
+    const grow = reduce ? 1 : Math.min(1, t/2);
+    RB.forEach((c,i) => { const r = 120 - i*10; const a1 = Math.PI + Math.PI*grow; s.append(mk('path',{d:`M${450-r} 118 A ${r} ${r*.8} 0 0 1 ${450 + r*Math.cos(a1)} ${118 + r*.8*Math.sin(a1)}`,fill:'none',stroke:c,'stroke-width':8,opacity:.75})); }); });
+  cap.innerHTML = `<b>${S[1][0]}: ${S[1][1]}.</b> ${S[1][2]}`;
+  return stop;
+ }},
+ { k:'Practice lab', build(box){
+  box.innerHTML = `<div class="part-head"><div class="eyebrow">Part 7 · real situations from both messages</div><h3>Practice lab: two roads at every fork</h3>
+    <p class="sub lede">Every case comes from something Copeland lived through or described. Pick a situation and watch both roads play out. The Babylon road is what “everybody has done for centuries”; the BLESSING road is the covenant response.</p></div>
+   <div class="cases" id="cases"></div>
+   <div class="card"><svg id="fork" viewBox="0 0 900 330" role="img" aria-label="Fork flowchart: one situation splits into a Babylon road and a BLESSING road"></svg><div class="cap" id="forkCap"></div></div>
+   <div class="two"><div class="card"><div class="vtitle">Daily covenant habits · today</div><ul class="habits" id="habits"></ul><div class="stat-row"><div><b id="hDone">0/7</b><small>done today</small></div><div><small>last 7 days</small><span class="streak" id="hStreak"></span></div></div></div>
+    <div class="card"><div class="vtitle">Pray the two messages</div><p class="keyverse" style="font-size:1rem">Father, I come out of Babylon’s system of fear, strife and debt. I choose life and blessing (Deut 30:19). I serve You with joyfulness and gladness of heart for the abundance of all things (Deut 28:47). I put a helm on my tongue (James 3:4). I sow honestly, because You keep the books (Gal 6:7; Phil 4:17). The same anointing that healed my body destroys every yoke in my life (Isa 10:27). In Jesus’ name.</p>
+     <p class="lede" style="font-size:.9rem">Both messages close with an invitation to receive Jesus: “O God in heaven, I believe with all my heart that You raised Jesus Christ from the dead… I confess You as my Lord and my Saviour” (Rom 10:9–10).</p></div></div>
+   ${chk('The health cases follow Copeland’s own practice, which included a doctor: Dr Colbert advised him to cancel a 30-hour flight and he did. He says “I’m not against surgery” and calls his coffee story “an illustration only… they’ll have to make their own decisions.” Use the lab the same way, and keep your physician in the loop.')}`;
+  const CASES = [
+   ['Fear','Your small child is frightened of traffic', ['Jump out and shout “Boo!” for fun','Teach fear: “Cars are dangerous, be scared”','Fear becomes their default'], ['Respect without fear: “It will squash you like a bug, but you don’t have to be afraid of it”','Teach them to take care of business and watch where they’re going','A child who is careful and unafraid (2 Tim 1:7)'], 'When Copeland jumped out at his children and hollered “Boo,” the Lord stopped him: “You’re going to put some fear in them. Teach them not to have fear, and start now.”'],
+   ['Family','A grown son says “I didn’t ask to be born”', ['“As long as you’re under my roof, you’ll keep my rules”','Keep reminding him of what he’s done wrong','Distance, then silence'], ['Stop magnifying his sin, and apologise for doing so','Move from boss to brother in Christ; cut a covenant (the knife)','He unloads his heart; a close friendship; the knife passed to the grandson'], '“The Lord pointed out to me that I’ve been magnifying your sin… I don’t do that with any other employee.” The covenant knife became a family rite of passage.'],
+   ['Health','A sudden injury: a ruptured disc', ['Drift: no decision, wait and see','Slide downhill, then the default route','The system decides for you'], ['Decide immediately, while still crawling out of the shower','Act on the instruction you ignored (“start walking and don’t stop”)','Stand on 1 Pet 2:24, keep your doctor’s counsel, praise for what works'], '“If you don’t make decisions right now, the longer it goes, you start coming downhill.” He chose no surgery and also took his doctor’s advice to cancel a long flight.'],
+   ['Habit','Aching joints from something you overuse', ['Pray it away, then go back to it','Caffeine headache, try to quit, fail','Repeat for years'], ['Set time aside to seek God (three days of prayer)','Hear the specific instruction and renounce it: “I have no need of you in my life”','Seal it with communion; the craving is gone'], 'The coffee story: a thermos everywhere he flew. “To pick that coffee up again you’re going to have to go through that communion cup.” He says to tell it “as an illustration only.”'],
+   ['Integrity','A chance to pad a customer’s bill', ['Charge for parts you didn’t replace','“+$40” in your head','A $4,000 compressor, and a cursing mouth'], ['Charge only for the work you did','Treat it as seed into your account (Phil 4:17)','The same hundredfold law, working for you'], 'The spark-plug mechanic. “The devil keeps records just the same as God.”'],
+   ['Words','The car breaks down again', ['“Everything I touch is damned”','Blame God, or the preachers who “want your money”','Mark 11:23 working against you'], ['Refuse to connect God with damage: “He’s not the destroyer”','Find it in Deut 28, then cross over to Galatians 3:13','Speak it until the <i>rhema</i> comes out of your mouth'], '“Listen to his mouth… Mark 11:23 is working on him now.” Saying God took your money is taking His name in vain.'],
+   ['Prodigal','A child living far from God', ['Cry and squall once they are grown','Magnify their sin every time you see them','A closed door'], ['Stand on Galatians 3 against the curse while they are young: “in the name of Jesus, stop it now”','Don’t back down if it looks worse; flip between Deut 28 and Gal 3','Receive their tithe and their return'], 'Son John came home “living like an alley cat” to bring his tithe. The Lord: “It’s because of his tithe that I was able to protect him and bring him home.”'],
+   ['Strife','Conflict is rising at work or church', ['Envy and strife: “confusion and every evil work”','Everyone runs over everyone','The system turns on itself'], ['Choose wisdom from above: peaceable, gentle, easy to be entreated','Put praise in front: “God is good, His mercy endures forever”','Let God set the ambush (2 Chron 20:22)'], 'Jehoshaphat’s singers went first. The enemy armies destroyed each other, and the spoil took three days to gather.'],
+  ];
+  const cb = box.querySelector('#cases'), fs = box.querySelector('#fork'), fc = box.querySelector('#forkCap'); let sel = 0, t0 = 0, T = 0;
+  CASES.forEach((c,i) => { const b = el('button',{type:'button','aria-pressed':i===0},`<small>${c[0]}</small>${c[1]}`); b.onclick = () => { sel = i; t0 = T; cb.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); fc.innerHTML = `<b>From the sermon.</b> ${c[4]}`; }; cb.append(b); });
+  fc.innerHTML = `<b>From the sermon.</b> ${CASES[0][4]}`;
+  const wrap = (s2, n) => { const w = s2.replace(/<[^>]+>/g,'').split(' '), out = ['']; w.forEach(x => { if ((out[out.length-1] + ' ' + x).length > n) out.push(x); else out[out.length-1] = (out[out.length-1] + ' ' + x).trim(); }); return out.slice(0,3); };
+  const stop = anim(t => { T = t; const e = reduce ? 9 : t - t0, c = CASES[sel]; fs.innerHTML = '';
+    fs.append(mk('rect',{x:330,y:10,width:240,height:52,rx:12,fill:col('--ink')}));
+    wrap(c[1], 34).forEach((l,k) => fs.append(mk('text',{x:450,y:32+k*15,'text-anchor':'middle','font-size':12.5,'font-weight':700,fill:col('--bg')},l)));
+    [['BABYLON',c[2],'--curse',30],['THE BLESSING',c[3],'--gold',470]].forEach(([lab,steps,k,x]) => {
+      fs.append(mk('path',{d:`M450 62 C 450 90, ${x+200} 80, ${x+200} 96`,fill:'none',stroke:col(k),'stroke-width':2.5,'stroke-dasharray':'6 6','stroke-dashoffset':reduce?0:-t*20}));
+      fs.append(mk('text',{x:x+200,y:112,'text-anchor':'middle','font-size':11,'font-family':'IBM Plex Mono, monospace','letter-spacing':'1.5',fill:col(k)},lab));
+      steps.forEach((st,i) => { const y = 124 + i*66, f = Math.max(0, Math.min(1, e*1.4 - i*.9)); if (f <= 0) return;
+        fs.append(mk('rect',{x,y,width:400,height:54,rx:10,fill:col(i===2?k:'--surface'),stroke:col(k),'stroke-width':1.5,opacity:f}));
+        wrap(st, 58).forEach((l,kk) => fs.append(mk('text',{x:x+200,y:y+22+kk*15,'text-anchor':'middle','font-size':12,'font-weight':i===2?700:500,fill:col(i===2?'--bg':'--ink'),opacity:f},l)));
+        if (i < 2) fs.append(mk('text',{x:x+200,y:y+64,'text-anchor':'middle','font-size':12,fill:col(k),opacity:f},'↓')); }); }); });
+  const H = [['Thank God for the abundance of all things','Deut 28:47'],['Speak to the problem, not about it','Mark 11:23'],['No fear-words with my children today','2 Tim 1:7'],['Honest in every bill and every deal','Gal 6:7'],['Obey my health instruction (walk, eat, rest)','1 Cor 6:19–20'],['Refuse to magnify someone’s sin','1 Pet 4:8'],['Answer strife with wisdom from above','James 3:17']];
+  const day = d => new Date(Date.now() - d*864e5).toISOString().slice(0,10);
+  let log = {}; try { log = JSON.parse(store.get('bh-habits') || '{}') || {}; } catch(e){}
+  const ul = box.querySelector('#habits');
+  const upd = () => { const td = log[day(0)] || []; box.querySelector('#hDone').textContent = `${td.length}/7`;
+    box.querySelector('#hStreak').innerHTML = [6,5,4,3,2,1,0].map(d => `<i class="${(log[day(d)]||[]).length >= 4 ? 'on' : ''}" title="${day(d)}"></i>`).join(''); store.set('bh-habits', JSON.stringify(log)); };
+  H.forEach(([h,r],i) => { const li = el('li',{},`<input type="checkbox" id="hb${i}" ${(log[day(0)]||[]).includes(i)?'checked':''}><label for="hb${i}">${h}</label><span class="ref">${r}</span>`);
+    li.querySelector('input').onchange = ev => { const td = new Set(log[day(0)] || []); ev.target.checked ? td.add(i) : td.delete(i); log[day(0)] = [...td]; upd(); }; ul.append(li); });
+  upd();
+  return stop;
+ }},
+];
+let curPart = 0, stopPart = () => {};
+function openPart(i){
+  curPart = i; stopPart();
+  const tabs = $('#sysTabs'); tabs.innerHTML = '';
+  PARTS.forEach((p,k) => { const b = el('button',{type:'button',role:'tab','aria-selected':k===i,id:`tab${k}`},`${k+1}. ${p.k}`); b.onclick = () => openPart(k);
+    b.onkeydown = e => { if (e.key==='ArrowRight'){ openPart((k+1)%PARTS.length); $('#tab'+((k+1)%PARTS.length)).focus(); } if (e.key==='ArrowLeft'){ const n=(k+PARTS.length-1)%PARTS.length; openPart(n); $('#tab'+n).focus(); } }; tabs.append(b); });
+  const box = $('#sysPart'); box.classList.remove('enter'); void box.offsetWidth; box.classList.add('enter');
+  stopPart = PARTS[i].build(box) || (() => {});
+  box.append(el('div',{class:'st-nav'},`${i>0?`<button class="btn" type="button" id="pPrev">← ${PARTS[i-1].k}</button>`:'<span></span>'}${i<PARTS.length-1?`<button class="btn" type="button" id="pNext">${PARTS[i+1].k} →</button>`:''}`));
+  const go = n => { openPart(n); $('#systems').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); };
+  if ($('#pPrev')) $('#pPrev').onclick = () => go(i-1); if ($('#pNext')) $('#pNext').onclick = () => go(i+1);
+}
+openPart(0);
+
+
 /* ---------- practice ---------- */
 const AREAS = {
   Redemption:['I am redeemed from the curse of the law, and THE BLESSING of Abraham has come on me through Christ Jesus.','Gal 3:13–14'],
@@ -1297,6 +1660,7 @@ const AREAS = {
   Family:['As for me and my house, we will serve the LORD. My children are taught of the Lord, and great is their peace.','Josh 24:15 · Isa 54:13'],
   Identity:['I am not the sick trying to get healed; I am the healed. I am not the broke trying to get money; I am the BLESSED of the Lord.','Gal 3:9 · 1 Pet 2:24'],
   Love:['I walk in love. I am quick to forgive and quick to repent, so my faith works by love and nothing clogs the flow.','Gal 5:6 · Mark 11:25'],
+  Abundance:['I serve the Lord with joyfulness and gladness of heart for the abundance of all things. I come out of Babylon’s fear, strife and debt.','Deut 28:47 · Rev 18:4'],
   Protection:['No evil shall befall me, neither shall any plague come near my dwelling. He gives His angels charge over me.','Ps 91:10–11'],
 };
 (() => {
@@ -1328,6 +1692,9 @@ const QZ = [
   ['Which son of Noah “stayed with” the blessing, later identified with Melchizedek?',['Ham','Japheth','Shem'],2,'Lesson 2: Jewish tradition identifies Shem with Melchizedek.'],
   ['What did Isaac name the well where he finally had no strife?',['Esek','Rehoboth','Sitnah'],1,'Lesson 10: Rehoboth means “room”: “we shall be fruitful in the land.”'],
   ['A penny doubled daily for 30 days totals about…',['$10.7 million','$300,000','$1 million'],0,'Lesson 8: Day 30 alone is $5.37 million; all 30 days add up to $10.74 million.'],
+  ['In James 3, what does the tongue steer like?',['A horse’s saddle','A ship’s small helm','A chariot wheel'],1,'James 3:4: great ships “turned about with a very small helm.” Two Systems, Part 1.'],
+  ['Deuteronomy 28:47 says the curse came because people did not serve God with gladness for…',['the abundance of all things','the law of Moses','the land of Canaan'],0,'The key verse of “Covenant Abundance of All Things.”'],
+  ['In the spark-plug story, the $40 the mechanic “made” turned into…',['a $400 fine','a $4,000 compressor bill','nothing at all'],1,'A hundredfold on the curse side (Gal 6:7). Two Systems, Part 5.'],
   ['“No sorrow” in Proverbs 10:22 echoes which curse?',['Genesis 3:17, the toil curse','Exodus 20, the Law','Numbers 21, the serpents'],0,'ʿetseb and ʿitstsābôn share a root: painful toil.'],
 ];
 (() => {
